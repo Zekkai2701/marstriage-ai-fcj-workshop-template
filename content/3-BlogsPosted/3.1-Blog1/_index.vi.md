@@ -1,31 +1,54 @@
 ---
 title: "Blog 1"
-date: 2024-01-01
+date: 2026-12-22
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-# SESSION POLICIES TRONG AMAZON EKS POD IDENTITY
+# AWS Data Transfer Hub: Tự động hóa truyền tải dữ liệu trên AWS
 
-Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+## 1. Giới thiệu
 
-Các điểm chính cần nắm:
+AWS Data Transfer Hub là giải pháp quản lý tập trung và tự động hóa việc truyền tải dữ liệu giữa các tài khoản, AWS Regions và nền tảng đám mây được hỗ trợ. Giải pháp tập trung vào hai loại dữ liệu: Amazon S3 Objects (tệp tin, hình ảnh, tập dữ liệu) và Amazon ECR Images (container image). Người dùng có thể tạo tác vụ, theo dõi tiến độ và xử lý lỗi qua giao diện web.
 
-* Session policy là một IAM policy inline được chỉ định khi tạo hoặc cập nhật Pod Identity association.
-* Quyền hiệu quả = intersection (giao) giữa permissions của IAM role và session policy → session policy chỉ có thể thu hẹp, không thể mở rộng quyền.
-* Giúp tránh tình trạng over-permissioning khi reuse chung một IAM role cho nhiều workloads có nhu cầu khác nhau.
-* Hỗ trợ cả same-account và cross-account (qua IAM role chaining).
-* Giảm đáng kể số lượng IAM roles cần quản lý, tránh chạm giới hạn quota IAM trong cluster lớn.
-* Cấu hình dễ dàng qua AWS Management Console, AWS CLI hoặc AWS SDK khi tạo association giữa Kubernetes ServiceAccount và IAM role.
+## 2. Kiến trúc tổng thể
 
-Tính năng này đặc biệt hữu ích khi bạn có nhiều ứng dụng chạy trên cùng một IAM role nhưng cần giới hạn quyền khác nhau (ví dụ: một pod chỉ đọc S3 bucket cụ thể, pod khác chỉ gọi một số API nhất định).
+![AWS Data Transfer Hub: Tự động hóa truyền tải dữ liệu trên AWS](../../../images/3-BlogsPosted/blog-1-architecture.png)
 
-...Hình ảnh...
+*Hình 1. Sơ đồ kiến trúc gốc. Nguồn: AWS Solutions Library – Guidance for Data Transfer Hub on AWS.*
 
-...Link...
+**Customer’s AWS Account:** triển khai giao diện, xác thực, API, điều phối, thực thi và lưu trạng thái tác vụ.
 
-...Hướng dẫn...
+**AWS Managed Account:** cung cấp các mẫu triển khai thành phần sao chép trên S3 và Docker image trên ECR. Sự phân chia này giúp chuẩn hóa và tái sử dụng tài nguyên.
+
+## 3. Quy trình hoạt động
+
+- **1. CloudFront và S3:** lưu trữ và phân phối giao diện web.
+- **2–3. AppSync và Cognito/OIDC:** xác thực người dùng trước khi truy cập GraphQL API để tạo, quản lý và truy vấn tác vụ.
+- **4–5. Lambda, Step Functions và CloudFormation:** kiểm tra yêu cầu, điều phối workflow và tự động triển khai hạ tầng theo mẫu (Infrastructure as Code).
+- **6–7. S3, ECR, ECS và Fargate:** lấy mẫu triển khai từ tài khoản AWS quản lý; chạy tác vụ sao chép image bằng container trên Fargate.
+- **8. DynamoDB:** lưu thông tin cấu hình và trạng thái tác vụ; AppSync truy xuất để hiển thị kết quả.
+
+## 4. Hai cơ chế truyền tải
+
+**S3 Transfer Engine:** EventBridge kích hoạt theo lịch; thành phần kiểm tra xác định object cần sao chép, đưa công việc vào SQS. EC2 workers lấy công việc từ hàng đợi và truyền dữ liệu đến S3 đích. DynamoDB lưu trạng thái từng object, CloudWatch hỗ trợ giám sát. Một số nguồn S3 còn hỗ trợ kích hoạt theo sự kiện.
+
+**ECR Transfer Engine:** Lambda xác định image cần sao chép; ECS điều phối container chạy trên Fargate, sử dụng Skopeo để chuyển image giữa registry. DynamoDB ghi nhận kết quả. Vì S3 Transfer Engine dùng EC2, toàn bộ Data Transfer Hub không hoàn toàn serverless.
+
+## 5. Lợi ích, ứng dụng và lưu ý
+
+Giải pháp giúp giảm thao tác thủ công, chuẩn hóa triển khai, theo dõi trạng thái và mở rộng năng lực xử lý. Các ứng dụng tiêu biểu gồm cloud migration, đồng bộ dữ liệu giữa accounts/regions, phân phối image cho DevOps, sao chép dữ liệu hỗ trợ disaster recovery và truyền tập dữ liệu AI/ML.
+
+Cần áp dụng IAM least privilege, mã hóa và theo dõi chi phí truyền dữ liệu, EC2/Fargate, lưu trữ và số lượng request. Hiệu suất phụ thuộc vào băng thông, giới hạn dịch vụ và cấu hình; disaster recovery vẫn cần quy trình khôi phục và mục tiêu RPO/RTO.
+
+## 6. Kết luận
+
+Data Transfer Hub kết hợp serverless, container, hàng đợi và IaC để xây dựng một hệ thống truyền tải dữ liệu linh hoạt, tự động hóa và dễ quản lý.
+
+### Tài liệu tham khảo
+
+- [AWS Solutions Library](https://aws.amazon.com/solutions/)
+- [AWS Data Transfer Hub](https://github.com/awslabs/aws-data-transfer-hub)
+
+**Link bài viết:** [AWS Study Group VN](https://www.facebook.com/share/p/1E8KuNfRxf/?)

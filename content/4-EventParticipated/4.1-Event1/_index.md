@@ -1,126 +1,93 @@
 ---
 title: "Event 1"
-date: 2024-01-01
+date: 2026-11-14
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
 
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
 
-### Event Objectives
+### Purpose of the Event
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+- Explore the key differences between academic AI projects and enterprise-grade AI systems.
+- Understand enterprise security standards and practices for AI applications.
+- Clarify the role of cloud infrastructure in deploying and scaling modern applications.
+- Learn practical guidelines for using AI responsibly and effectively.
+- Gain hands-on understanding of how to build and configure an AgentCore.
 
-### Speakers
+---
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+### Speaker List
+
+- Khang
+- Hiếu
+- Bảo
+
+---
 
 ### Key Highlights
 
-#### Identifying the drawbacks of legacy application architecture
+- How large organizations leverage **AWS AI AgentCore** at scale to address real-world business problems.
+- Practical approaches to setting up, configuring, and deploying an AI Agent.
+- Techniques for debugging, tracing, and monitoring agent outputs.
+- **AgentCore Architecture Overview:**
+  - Inbound and Outbound Flows
+  - Core Agent Engine (AgentCore)
+  - Agent Memory Management
+  - Agent Observability
+  - Authorization within the Bedrock AgentCore Gateway
+- **Key Challenges in Agentic Memory:**
+  - Storage scalability and capacity planning
+  - Memory refresh and lifecycle management
+  - Integration complexity across systems
+  - Data privacy and security risks
+  - Retrieval accuracy issues
+  - Monitoring and observability
+- **Human-in-the-Loop (HITL) Workflow:** Request → Proposal → Approval Gate.
+- Introduction to **Strands** for controlled agent orchestration.
+- Introduction to **Langfuse**, an observability platform for tracing agent workflows and tool invocations.
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+---
 
-#### Transitioning to modern application architecture – Microservices
+### Technical View
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+- Implement guardrails to protect AI systems against harmful inputs and exploit attempts.
+- Maintain strict isolation between model training datasets and end-user personal data.
+- Properly architect and manage AI agent memory for long-term stability.
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
-
-#### Domain-Driven Design (DDD)
-
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
-
-#### Event-Driven Architecture
-
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
-
-#### Compute Evolution
-
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
-
-#### Amazon Q Developer
-
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
+---
 
 ### Key Takeaways
 
-#### Design Mindset
+#### Differences in Enterprise AI
 
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
+- Enterprise AI goes far beyond the model itself — it demands **reliability, cost efficiency, security, scalability, robust data pipelines, and continuous monitoring**.
+- Understanding the real operational problems that enterprise AI solutions are specifically designed to solve.
 
-#### Technical Architecture
+#### Design and Security Mindset
 
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
+- Always separate training data from sensitive user information (such as email addresses, billing details, and personal identifiers).
+- Plan extra capacity and scalability for agent memory early on to avoid performance bottlenecks as usage grows.
 
-#### Modernization Strategy
-
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
-
-### Applying to Work
-
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
+---
 
 ### Event Experience
 
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
+Attending the **“AI in Enterprise”** workshop sparked a strong interest in enterprise AI systems and motivated me to explore training my own local AI models. A few memorable moments include:
 
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
+- **Learning from Experienced Speakers and Founders**
+  - Gained deeper practical insights into AI systems and the architecture behind them.
+  - Felt inspired by the speakers’ real-world perspectives and enthusiasm.
+- **Participating in Interactive Mini-Games**
+  - Actively joined the workshop’s mini-games, which made the session lively and engaging.
+- **Networking and Knowledge Exchange**
+  - Connected directly with senior practitioners to hear about industry trends and their hands-on experiences.
+  - Met and exchanged ideas with many new peers sharing similar interests.
 
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
+---
 
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
+### Event Photos
 
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
-
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
-
-#### Some event photos
-*Add your event photos here*  
-
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+<!-- Thay đường dẫn ảnh thực tế trong static/images/ của bạn -->
+![Event Photo 1](/images/ev1.jpg)

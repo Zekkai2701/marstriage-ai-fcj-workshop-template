@@ -1,6 +1,6 @@
 ---
 title: "Week 1 Worklog"
-date: 2026-10-23
+date: 2026-10-16
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
@@ -19,7 +19,7 @@ pre: " <b> 1.1. </b> "
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | :---: | :--- | :---: | :---: | :--- |
-| 6 | **Cloud fundamentals:** <br>&emsp; - Begin studying cloud computing fundamentals and AWS service categories <br>&emsp; - outline learning goals for the coming weeks | 23/10/2026 | 23/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 2](https://youtu.be/JIbIYCM48to) |
+| 1 | **Studying AWS cloud service:** <br>&emsp; - Begin studying cloud computing and AWS service categories <br>&emsp; - outline learning goals for the coming weeks | 16/10/2026 | 16/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 2](https://youtu.be/JIbIYCM48to) |
 
 ### Week 1 Achievements:
 
