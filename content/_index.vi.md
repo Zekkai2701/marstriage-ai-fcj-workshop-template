@@ -25,7 +25,7 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** Từ ngày 16/10/2026 đến ngày 31/12/2026
 
-![Ảnh đại diện của bạn](images/avatar.png)
+![Ảnh đại diện của bạn](https://raw.githubusercontent.com/Zekkai2701/marstriage-ai-fcj-workshop-template/main/static/images/avatar.png)
 
 
 

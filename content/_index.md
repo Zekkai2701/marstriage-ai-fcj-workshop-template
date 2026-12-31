@@ -29,7 +29,7 @@ chapter: false
 
 &emsp; **Internship Duration:** From 16/10/2026 to 31/12/2026
 
-![Your profile picture](images/avatar.png)
+![Your profile picture](https://raw.githubusercontent.com/Zekkai2701/marstriage-ai-fcj-workshop-template/main/static/images/avatar.png)
 
 
 ### Report Content
