@@ -25,7 +25,9 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** Từ ngày 16/10/2026 đến ngày 31/12/2026
 
-<img src="{{ "images/avatar.png" | relURL }}" alt="Your profile picture" />
+![Ảnh đại diện của bạn](/images/avatar.png)
+
+
 
 ### Nội dung báo cáo
 
