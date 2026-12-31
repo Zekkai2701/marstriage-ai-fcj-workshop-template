@@ -1,33 +1,29 @@
 ---
 title: "Workshop"
-date: 2024-01-01
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+## Tổng quan
 
+**MarsTriage AI** nhận diện đất, đá gốc, cát và đá lớn trong ảnh do xe tự hành chụp trên Sao Hỏa. Dự án tích hợp chức năng dự đoán và đánh giá vào cùng một giao diện. Người đánh giá có thể đối chiếu mặt nạ địa hình với ảnh gốc và nhận ra những vùng mà mô hình khó phân biệt giữa các lớp.
 
-# Đảm bảo truy cập Hybrid an toàn đến S3 bằng cách sử dụng VPC endpoint
+[Môi trường AWS](5.1-introduction/#part-5-1-1) xử lý ảnh theo yêu cầu tại Sydney. Phiên bản Local hỗ trợ chạy mô hình trên CPU và chỉnh sửa nhãn. Bản minh họa ngoại tuyến hiển thị kết quả có sẵn mà không xử lý ảnh mới.
 
-#### Tổng quan
+Môi trường E1.73 cho phép chạy một tác vụ tại một thời điểm và dùng chung hạn mức mười lượt tiếp nhận mỗi ngày. Hạn mức được đặt lại lúc nửa đêm theo giờ Việt Nam (UTC+7). Mỗi công việc được tiếp nhận đều tính một lượt, kể cả khi mô hình gặp lỗi sau đó.
 
-**AWS PrivateLink** cung cấp kết nối riêng tư đến các dịch vụ aws từ VPCs hoặc trung tâm dữ liệu (on-premise) mà không làm lộ lưu lượng truy cập ra ngoài public internet.
+**Kết quả chính.** Lần chạy E1.73 ngày 30/12/2026 trả về đủ 13 tệp và tất cả mã băm đều khớp. Kết quả này xác nhận tính toàn vẹn của bộ tệp. Dữ liệu hiện có chưa đủ để xác định độ chính xác của từng đường biên, tổng thời gian người dùng chờ hay chi phí của một lần chạy.
 
-Trong bài lab này, chúng ta sẽ học cách tạo, cấu hình, và kiểm tra VPC endpoints để cho phép workload của bạn tiếp cận các dịch vụ AWS mà không cần đi qua Internet công cộng.
+## Nội dung
 
-Chúng ta sẽ tạo hai loại endpoints để truy cập đến Amazon S3: gateway vpc endpoint và interface vpc endpoint. Hai loại vpc endpoints này mang đến nhiều lợi ích tùy thuộc vào việc bạn truy cập đến S3 từ môi trường cloud hay từ trung tâm dữ liệu (on-premise).
-+ **Gateway** - Tạo gateway endpoint để gửi lưu lượng đến Amazon S3 hoặc DynamoDB using private IP addresses. Bạn điều hướng lưu lượng từ VPC của bạn đến gateway endpoint bằng các bảng định tuyến (route tables)
-+ **Interface** - Tạo interface endpoint để gửi lưu lượng đến các dịch vụ điểm cuối (endpoints) sử dụng Network Load Balancer để phân phối lưu lượng. Lưu lượng dành cho dịch vụ điểm cuối được resolved bằng DNS.
-
-#### Nội dung
-
-1. [Tổng quan về workshop](5.1-Workshop-overview/)
-2. [Chuẩn bị](5.2-Prerequiste/)
-3. [Truy cập đến S3 từ VPC](5.3-S3-vpc/)
-4. [Truy cập đến S3 từ TTDL On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (làm thêm)](5.5-Policy/)
-6. [Dọn dẹp tài nguyên](5.6-Cleanup/)
+| Phần | Nội dung báo cáo |
+|---|---|
+| [5.1 · Giới thiệu](5.1-introduction/) | Môi trường AWS và phân vùng địa hình |
+| [5.2 · Môi trường và các thành phần phụ thuộc](5.2-environment-and-resource-preparation/) | Phiên bản mã nguồn, thành phần phụ thuộc và giao diện Local |
+| [5.3 · Xác thực và quản lý công việc](5.3-lambda-api-gateway/) | Xác thực, yêu cầu API và hạn mức tiếp nhận |
+| [5.4 · Lưu trữ ảnh và chuyển giao công việc với Amazon S3 và Amazon SQS](5.4-s3-sqs/) | Phiên bản ảnh, cơ chế thử lại và bản kê khai kết quả |
+| [5.5 · Phân tích ảnh bằng Amazon ECS và AWS Fargate](5.5-ecs-fargate/) | Ảnh container, quá trình dự đoán và vòng đời tác vụ |
+| [5.6 · Giám sát bằng Amazon CloudWatch](5.6-configure-cloudwatch/) | Nhật ký, các khoảng thời gian đo được và đề xuất cảnh báo |
+| [5.7 · Kiểm thử tích hợp và đánh giá kết quả](5.7-system-integration-and-testing/) | Bằng chứng kiểm thử, dự đoán và tính toàn vẹn của tệp nén |
+| [5.8 · Mức sử dụng tài nguyên và quản lý chi phí](5.8-cleanup-and-cost-management/) | Tài nguyên tính toán, phạm vi tính phí và tài nguyên còn lưu |

@@ -1,36 +1,34 @@
 ---
-title: "Nhật ký công việc tuần 8"
-date: 2026-12-07
+title: "Nhật ký công việc Tuần 8"
+date: 2026-11-30
 weight: 8
 chapter: false
-pre: " <b> 1.8. </b> "
+pre: "<b>1.8.</b> "
 ---
 
-**Thời gian:** 07/12/2026 – 11/12/2026
+**Thời gian:** 30/11/2026 – 04/12/2026
 
-### Mục tiêu tuần 8:
+### Mục tiêu Tuần 8:
 
-- Hiểu quá trình chuyển từ E0 sang E1 và các đầu ra bổ sung về độ bất định.
-- Xem xét quy trình bảo mật và kiểm chứng container tại môi trường cục bộ.
+- Đồng bộ tích hợp frontend, cấu hình môi trường và kiểm tra Git/CI với bản ứng viên E1.
+- Làm rõ quy tắc hiển thị UI cho đầu ra E1 và luồng rà soát, giữ đúng ranh giới với phần backend/mô hình.
 
-### Công việc cần thực hiện trong tuần:
+### Công việc thực hiện trong tuần:
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | :---: | :--- | :---: | :---: | :--- |
-| 2 | **Thiết kế nghiên cứu E1:** <br>&emsp; - Xem xét thiết kế nghiên cứu E1: phân đoạn, hiệu chuẩn độ tin cậy, độ bất định và đánh giá của con người | 07/12/2026 | 07/12/2026 | [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 3 | **Bản nghiên cứu và tăng cường bảo mật:** <br>&emsp; - Xem xét các commit ngày 08/12 về bản ứng viên nghiên cứu, hỗ trợ Linux ARM64 và tăng cường bảo mật thư viện phụ thuộc | 08/12/2026 | 08/12/2026 | [Bản ứng viên nghiên cứu E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/f45bf717e0c53c05d2f419512eb8e395c938b2a7) <br> [Môi trường chạy Linux ARM64](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/968293b06518cce6480cf0f7d19f1838e666309d) <br> [Tăng cường bảo mật container](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/79c3c82cb67181d3b85a53e0bde4ed9b861264a3) |
-| 4 | **Các tệp đầu ra E1:** <br>&emsp; - Tìm hiểu mười ba tệp đầu ra E1 <br>&emsp; - phân biệt độ bất định với rủi ro vật lý của địa hình | 09/12/2026 | 09/12/2026 | [Bản ứng viên nghiên cứu E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/f45bf717e0c53c05d2f419512eb8e395c938b2a7) <br> [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 5 | **API đánh giá và kiểm toán:** <br>&emsp; - Xem xét API đánh giá giới hạn theo chủ sở hữu, mặt nạ hiệu chỉnh và lịch sử kiểm toán | 10/12/2026 | 10/12/2026 | [Bản ứng viên nghiên cứu E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/f45bf717e0c53c05d2f419512eb8e395c938b2a7) |
-| 6 | **Kiểm chứng cục bộ và Terraform:** <br>&emsp; - Tìm hiểu kiểm thử Terraform và quy trình phát triển <br>&emsp; - xem xét các minh chứng bảo mật và tích hợp cục bộ | 11/12/2026 | 11/12/2026 | [Video 4](https://youtu.be/7xngnjfIlK4) <br> [Tăng cường bảo mật container](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/79c3c82cb67181d3b85a53e0bde4ed9b861264a3) |
+| 2 | **Ánh xạ màn hình E1 cho UI:** <br>&emsp; - Khớp độ tin cậy, lớp phủ bất định và trạng thái rà soát của E1 lên giao diện web | 30/11/2026 | 30/11/2026 | [Repo MARSTRIAGE AI](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+| 3 | **Đồng bộ build & môi trường:** <br>&emsp; - Đối chiếu thay đổi E1, ghi chú runtime ARM64 và cập nhật phụ thuộc với cấu hình build frontend | 01/12/2026 | 01/12/2026 | [Bản ứng viên E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/f45bf717e0c53c05d2f419512eb8e395c938b2a7) <br> [Runtime Linux ARM64](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/968293b06518cce6480cf0f7d19f1838e666309d) <br> [Hardening container](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/79c3c82cb67181d3b85a53e0bde4ed9b861264a3) |
+| 4 | **Kiểm tra hiển thị & fallback UI:** <br>&emsp; - Kiểm chứng hiển thị và trạng thái dự phòng cho 13 tệp đầu ra E1, tách biệt rủi ro địa hình với độ bất định | 02/12/2026 | 02/12/2026 | [Bản ứng viên E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/f45bf717e0c53c05d2f419512eb8e395c938b2a7) |
+| 5 | **Tích hợp luồng rà soát ở client:** <br>&emsp; - Kiểm thử thao tác rà soát theo quyền sở hữu, xem trước mask chỉnh sửa và hiển thị lịch sử từ phía giao diện | 03/12/2026 | 03/12/2026 | [Bản ứng viên E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/f45bf717e0c53c05d2f419512eb8e395c938b2a7) |
+| 6 | **Kiểm tra trước push & đồng bộ Git:** <br>&emsp; - Rà soát ghi chú kiểm chứng cục bộ, chạy kiểm tra build frontend/Hugo và đẩy cập nhật lên GitHub | 04/12/2026 | 04/12/2026 | [Hướng dẫn IAM AWS](https://youtu.be/9Pk2J_5qnlk) <br> [Hardening container](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/79c3c82cb67181d3b85a53e0bde4ed9b861264a3) |
 
-### Kết quả đạt được tuần 8:
+### Thành tựu Tuần 8:
 
-- Nhóm đã tích hợp bản ứng viên nghiên cứu E1 và tăng cường bảo mật môi trường chạy ARM64 vào ngày 08/12.
-- Hiểu sự khác biệt giữa bảy đầu ra E0 và mười ba đầu ra E1, bao gồm mục đích của hiệu chuẩn.
-- Nhận thức rằng tăng cường bảo mật và kết quả kiểm thử cục bộ không đồng nghĩa với việc được phê duyệt triển khai đám mây.
+Tôi đã điều chỉnh tích hợp frontend và bước kiểm tra build cho bản E1, xác nhận trạng thái UI cho 13 đầu ra cùng luồng rà soát, và đẩy mã cập nhật lên GitHub.
 
 ### Video học tập
 
-**Complete Terraform Course — From Beginner to Pro (DevOps Directive)** — Kiểm thử và quy trình cộng tác về hạ tầng.
+**Learn AWS IAM in less than 10 minutes (AWS Developers)** — Ranh giới truy cập và thói quen kiểm chứng khi nối luồng frontend với CI.
 
-{{< youtube 7xngnjfIlK4 >}}
+{{< youtube 9Pk2J_5qnlk >}}

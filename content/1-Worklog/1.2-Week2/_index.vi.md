@@ -1,36 +1,43 @@
 ---
-title: "Nhật ký công việc tuần 2"
-date: 2026-10-26
+title: "Nhật ký công việc Tuần 2"
+date: 2026-10-19
 weight: 2
 chapter: false
-pre: " <b> 1.2. </b> "
+pre: "<b>1.2.</b> "
 ---
 
-**Thời gian:** 26/10/2026 – 30/10/2026
+**Thời gian:** 19/10/2026 – 23/10/2026
 
-### Mục tiêu tuần 2:
+### Mục tiêu Tuần 2:
 
-- Hiểu cơ sở hạ tầng toàn cầu của AWS và quản lý danh tính, quyền truy cập.
-- Liên hệ bảo mật đám mây và quản lý chi phí với ứng dụng sau này.
+- Hiểu hạ tầng toàn cầu của AWS, quản lý định danh và quyền truy cập (IAM).
+- Liên hệ nhận thức về bảo mật đám mây và chi phí với ứng dụng trong tương lai.
 
-### Công việc cần thực hiện trong tuần:
+### Công việc thực hiện trong tuần:
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | :---: | :--- | :---: | :---: | :--- |
-| 2 | **Mô hình triển khai đám mây:** <br>&emsp; - Tìm hiểu các mô hình triển khai đám mây và lợi ích như khả năng mở rộng, cấp phát tài nguyên theo nhu cầu | 26/10/2026 | 26/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) |
-| 3 | **Hạ tầng toàn cầu và công cụ AWS:** <br>&emsp; - Tìm hiểu Region, Availability Zone và vai trò của AWS Management Console, CLI | 27/10/2026 | 27/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) |
-| 4 | **IAM và quyền tối thiểu:** <br>&emsp; - Tìm hiểu danh tính, chính sách, vai trò IAM và nguyên tắc cấp quyền tối thiểu | 28/10/2026 | 28/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) |
-| 5 | **Mạng và bảo mật AWS:** <br>&emsp; - Khảo sát VPC, subnet và security group <br>&emsp; - phân biệt kiểm soát mạng với kiểm soát danh tính | 29/10/2026 | 29/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) |
-| 6 | **Trách nhiệm và chi phí đám mây:** <br>&emsp; - Ôn tập mô hình trách nhiệm chia sẻ, quản lý ngân sách và các yêu cầu bảo mật tiềm năng của dự án AI | 30/10/2026 | 30/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) |
+| 2 | **Các mô hình triển khai đám mây:** <br>&emsp; - Nghiên cứu các mô hình triển khai cloud và lợi ích, bao gồm khả năng mở rộng và tài nguyên theo yêu cầu | 26/10/2026 | 26/10/2026 | [Video 1](https://youtu.be/3hLmDS179YE) |
+| 3 | **Hạ tầng toàn cầu và công cụ AWS:** <br>&emsp; - Khám phá Regions, Availability Zones và vai trò của AWS Management Console cùng CLI | 27/10/2026 | 27/10/2026 | [Video 1](https://youtu.be/3hLmDS179YE) |
+| 4 | **IAM và đặc quyền tối thiểu:** <br>&emsp; - Nghiên cứu định danh IAM, policies, roles và nguyên tắc đặc quyền tối thiểu | 28/10/2026 | 28/10/2026 | [Video 2](https://youtu.be/Ulv9c7M5E-g) |
+| 5 | **Mạng và bảo mật AWS:** <br>&emsp; - Tìm hiểu VPC, subnets và security groups <br>&emsp; - Phân biệt kiểm soát mạng với kiểm soát định danh | 29/10/2026 | 29/10/2026 | [Video 3](https://youtu.be/hiKPPy584Mg) |
+| 6 | **Trách nhiệm đám mây và chi phí:** <br>&emsp; - Xem lại Mô hình Trách nhiệm Chung, nhận thức ngân sách và các yêu cầu bảo mật tiềm ẩn cho dự án AI | 30/10/2026 | 30/10/2026 | [Video 1](https://youtu.be/3hLmDS179YE) |
 
-### Kết quả đạt được tuần 2:
+### Thành tựu Tuần 2:
 
-- Hiểu cách tổ chức hạ tầng AWS và cách IAM bảo vệ quyền truy cập tài nguyên.
-- Xác định các ranh giới mạng và biện pháp kiểm soát chi phí cần cân nhắc trước khi triển khai.
-- Xây dựng nền tảng để lựa chọn dịch vụ đám mây cho dự án.
+Tôi đã hiểu hạ tầng toàn cầu AWS, nguyên tắc đặc quyền tối thiểu của IAM và ranh giới VPC để đảm bảo an toàn cho kho mã và môi trường dự án.
 
 ### Video học tập
 
-**AWS Certified Cloud Practitioner Certification Course 2026 (freeCodeCamp.org)** — Hạ tầng toàn cầu, danh tính, mạng và trách nhiệm.
+**AWS Certified Cloud Practitioner Certification Course (CLF-C02) (freeCodeCamp)** — Hạ tầng toàn cầu, IAM, mạng, bảo mật và các khái niệm chi phí.
 
-{{< youtube 7HKot-brXFE >}}
+{{< youtube 3hLmDS179YE >}}
+
+**Learn AWS IAM in less than 10 minutes (AWS Developers)** — IAM users, roles, policies, least privilege, and access key hygiene.
+
+{{< youtube 9Pk2J_5qnlk >}}
+
+
+**AWS VPC Tutorial for Beginners (TechWorld with Nana)** — Hiểu rõ về VPC, subnets, route tables và security groups.
+
+{{< youtube hiKPPy584Mg >}}

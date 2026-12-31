@@ -1,37 +1,34 @@
 ---
 title: "Week 5 Worklog"
-date: 2026-11-16
+date: 2026-11-09
 weight: 5
 chapter: false
-pre: " <b> 1.5. </b> "
+pre: "<b>1.5.</b> "
 ---
 
-**Period:** 16/11/2026 – 20/11/2026
-
+**Period:** 09/11/2026 – 13/11/2026
 
 ### Week 5 Objectives:
 
-- Understand how model inference influences AWS infrastructure requirements.
-- Develop familiarity with secure storage, runtime configuration and service integration.
+- Map AI4MARS inference constraints onto AWS compute, storage, and state boundaries.
+- Structure modular Terraform definitions and frontend-friendly artifact contracts.
 
 ### Tasks to be carried out this week:
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | :---: | :--- | :---: | :---: | :--- |
-| 2 | **Segmentation and preprocessing:** <br>&emsp; - Review the project’s segmentation goal and the four terrain classes <br>&emsp; - consider why preprocessing must be consistent | 16/11/2026 | 16/11/2026 | [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 3 | **Model runtime requirements:** <br>&emsp; - Study the difference between model training and inference <br>&emsp; - identify CPU, memory and artifact requirements | 17/11/2026 | 17/11/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 4 | **Secure S3 storage:** <br>&emsp; - Explore secure S3 storage for inputs, model versions and prediction results | 18/11/2026 | 18/11/2026 | [Video 3](https://youtu.be/OGYEXGy8ca4) |
-| 5 | **DynamoDB job state:** <br>&emsp; - Review DynamoDB job-state concepts, versioning and the separation of binary artifacts from metadata | 19/11/2026 | 19/11/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) |
-| 6 | **Terraform resource design:** <br>&emsp; - Study Terraform configuration organization, resource dependencies and outputs <br>&emsp; - relate them to proposed AWS resources | 20/11/2026 | 20/11/2026 | [Video 4](https://youtu.be/7xngnjfIlK4) <br> [Terraform course repository](https://github.com/sidpalas/devops-directive-terraform-course) |
+| 2 | **Input pipeline & classes:** <br>&emsp; - Audit preprocessing steps for the four Martian terrain labels <br>&emsp; - Standardize tensor shapes and normalization rules to prevent train/serve skew | 09/11/2026 | 09/11/2026 | [MARSTRIAGE AI Repo](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+| 3 | **Inference vs. training sizing:** <br>&emsp; - Contrast batch training workloads with latency-sensitive inference endpoints <br>&emsp; - Estimate vCPU, RAM, and model weight packaging needs | 10/11/2026 | 10/11/2026 | [AWS IAM Guide](https://youtu.be/9Pk2J_5qnlk) <br> [MARSTRIAGE AI Repo](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+| 4 | **Object storage guardrails:** <br>&emsp; - Design S3 prefix conventions for raw uploads, weights, and mask outputs <br>&emsp; - Review encryption, lifecycle rules, and least-privilege bucket access | 11/11/2026 | 11/11/2026 | [S3 Docs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
+| 5 | **Job tracking & metadata:** <br>&emsp; - Model DynamoDB partition/sort keys for async triage jobs <br>&emsp; - Keep large imagery in S3 while storing status, timestamps, and versions in DB | 12/11/2026 | 12/11/2026 | [DynamoDB Docs](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) |
+| 6 | **IaC modules & outputs:** <br>&emsp; - Group Terraform resources with explicit dependencies and clean outputs <br>&emsp; - Align exported IDs/ARNs with frontend and CI/CD environment wiring | 13/11/2026 | 13/11/2026 | [Terraform Course Repo](https://github.com/sidpalas/devops-directive-terraform-course) |
 
 ### Week 5 Achievements:
 
-- Connected model inference needs with cloud compute and storage requirements.
-- Understood why job state and large image artifacts are stored separately.
-- Developed a proposed infrastructure design to support the team’s next integration milestone.
+I outlined S3 prefix conventions, job-state separation for UI polling, and clean Terraform outputs to wire environment configs into the web app.
 
 ### Learning video
 
-**AWS Explained: The Most Important AWS Services To Know (Be A Better Dev)** — Storage, databases and application architecture.
+**Learn AWS IAM in less than 10 minutes (AWS Developers)** — Identity boundaries and least-privilege access for service-to-service calls.
 
-{{< youtube OGYEXGy8ca4 >}}
+{{< youtube 9Pk2J_5qnlk >}}

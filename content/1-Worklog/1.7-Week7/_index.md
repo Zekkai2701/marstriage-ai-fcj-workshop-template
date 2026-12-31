@@ -1,37 +1,34 @@
 ---
 title: "Week 7 Worklog"
-date: 2026-11-30
+date: 2026-11-23
 weight: 7
 chapter: false
-pre: " <b> 1.7. </b> "
+pre: "<b>1.7.</b> "
 ---
 
-**Period:** 30/11/2026 – 04/12/2026
-
+**Period:** 23/11/2026 – 27/11/2026
 
 ### Week 7 Objectives:
 
-- Understand the implemented E0 end-to-end workflow.
-- Trace the roles of authentication, API, storage, queue and inference services.
+- Connect and test the browser demo against the E0 endpoints and storage outputs.
+- Improve frontend loading states, error handling, and deployment checks for the web app.
 
 ### Tasks to be carried out this week:
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | :---: | :--- | :---: | :---: | :--- |
-| 2 | **E0 integration review:** <br>&emsp; - Review the 30 November E0 integration commit covering models, AWS infrastructure and the web demo | 30/11/2026 | 30/11/2026 | [E0 AWS and web demo integration](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 3 | **Authentication and API:** <br>&emsp; - Study Cognito identity, API Gateway and Lambda <br>&emsp; - relate these services to authenticated job requests | 01/12/2026 | 01/12/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) <br> [E0 AWS and web demo integration](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 4 | **S3 upload and verification:** <br>&emsp; - Review presigned S3 upload, checksum verification and job state tracking | 02/12/2026 | 02/12/2026 | [E0 AWS and web demo integration](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 5 | **Queue, worker and results:** <br>&emsp; - Trace dispatcher, SQS and ECS Fargate processing and the seven E0 result artifacts | 03/12/2026 | 03/12/2026 | [E0 AWS and web demo integration](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 6 | **Browser display and latency:** <br>&emsp; - Review the browser result display and distinguish end-to-end latency from warm model execution time | 04/12/2026 | 04/12/2026 | [E0 AWS and web demo integration](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) <br> [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+| 2 | **Frontend build & environment config:** <br>&emsp; - Update web demo environment variables and verify the latest E0 commit builds cleanly | 23/11/2026 | 23/11/2026 | [E0 Integration Commit](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
+| 3 | **Auth token & API wiring:** <br>&emsp; - Test login flow and attach authorization headers when submitting jobs from the UI | 24/11/2026 | 24/11/2026 | [AWS IAM Guide](https://youtu.be/9Pk2J_5qnlk) <br> [API Gateway Docs](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
+| 4 | **Browser upload UX & error states:** <br>&emsp; - Handle direct S3 presigned uploads in the UI with progress indicators and clear messages for expired links or failed requests | 25/11/2026 | 25/11/2026 | [S3 Presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html) |
+| 5 | **Result viewer & artifact layout:** <br>&emsp; - Render the seven E0 output artifacts cleanly in the web demo and test status polling until completion | 26/11/2026 | 26/11/2026 | [E0 Integration Commit](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
+| 6 | **UI responsiveness & Git push:** <br>&emsp; - Measure perceived wait time from upload to rendered result and push finalized frontend updates to GitHub | 27/11/2026 | 27/11/2026 | [MARSTRIAGE AI Repo](https://github.com/LUONGDUCTHINH/marstriage-ai) |
 
 ### Week 7 Achievements:
 
-- The team integrated the earlier E0 model, AWS infrastructure and browser demo in the 30 November commit.
-- Understood the asynchronous workflow from authenticated submission to verified result retrieval.
-- Recognized that the seven E0 files and component benchmarks do not establish production throughput or E1 deployment readiness.
+I wired the E0 web demo to the upload and result flows, added clear loading and error states in the browser, and pushed the verified frontend updates to GitHub.
 
 ### Learning video
 
-**AWS Explained: The Most Important AWS Services To Know (Be A Better Dev)** — API and compute service integration.
+**Learn AWS IAM in less than 10 minutes (AWS Developers)** — Roles, tokens, and least-privilege checks when connecting frontend apps to AWS services.
 
-{{< youtube OGYEXGy8ca4 >}}
+{{< youtube 9Pk2J_5qnlk >}}

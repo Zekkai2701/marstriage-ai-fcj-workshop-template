@@ -1,38 +1,40 @@
 ---
-title: "Nhật ký công việc tuần 10"
-date: 2026-12-21
+title: "Nhật ký công việc Tuần 10"
+date: 2026-12-28
 weight: 10
 chapter: false
-pre: " <b> 1.10. </b> "
+pre: "<b>1.10.</b> "
 ---
 
-**Thời gian:** 21/12/2026 – 25/12/2026
+**Thời gian:** 28/12/2026 – 31/12/2026
 
-**Trạng thái:** Tuần hiện tại — công việc và kết quả dự kiến, chưa xác nhận hoàn thành.
+**Trạng thái:** Tuần chốt sổ — các đầu việc tổng kết dự kiến và kết quả kỳ vọng, chưa xác nhận hoàn tất.
 
-### Mục tiêu tuần 10:
+### Mục tiêu Tuần 10:
 
-- Tổng hợp kiến thức AWS và Terraform thành một workshop thực hành.
-- Rà soát các giới hạn của dự án, giả định chi phí và các bước tiếp theo.
+- Hoàn tất bộ worklog DevOps & frontend cho workshop FCJ và trang GitHub Pages.
+- Ghi nhận lưu ý chi phí, giới hạn phát hành và quy trình dọn tài nguyên an toàn cho nhóm.
 
-### Công việc cần thực hiện trong tuần:
+### Công việc thực hiện trong tuần:
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | :---: | :--- | :---: | :---: | :--- |
-| 2 | **Rà soát cột mốc E0 và E1:** <br>&emsp; - Rà soát trạng thái hiện tại của dự án và tổng hợp các cột mốc E0, E1 đã được ghi nhận | 21/12/2026 | Dự kiến: 21/12/2026 | [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) <br> [Tài nguyên AWS tách biệt và backend E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/876c02ae9c8be1fd4168db3d7af66fe5e917dca4) <br> [Đóng gói Lambda và CI bảo mật E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/375e0fa7fc2147201a22c3ac693ea35934b98a05) |
-| 3 | **Định giá AWS và thời gian tác vụ:** <br>&emsp; - Ôn tập cách tính giá, quản lý ngân sách AWS và phân biệt thời gian suy luận với thời gian tồn tại tác vụ được tính phí | 22/12/2026 | Dự kiến: 22/12/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 4 | **Tài liệu workshop FCJ:** <br>&emsp; - Chuẩn bị workshop FCJ ngắn gọn về quy trình AWS E0 và phần mở rộng đánh giá E1 có điều kiện triển khai | 23/12/2026 | Dự kiến: 23/12/2026 | [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 5 | **Điều kiện workshop và dọn dẹp:** <br>&emsp; - Rà soát điều kiện tiên quyết, các bước thực hành, đầu ra dự kiến và hướng dẫn dọn dẹp tài nguyên an toàn | 24/12/2026 | Dự kiến: 24/12/2026 | [Video 4](https://youtu.be/7xngnjfIlK4) <br> [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 6 | **Rà soát nhật ký và minh chứng:** <br>&emsp; - Hoàn thiện điều hướng nhật ký công việc, xem xét minh chứng dự án, giới hạn bản phát hành và các công việc còn lại | 25/12/2026 | Dự kiến: 25/12/2026 | [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+| 2 | **Rà soát build & tài liệu UI:** <br>&emsp; - Kiểm tra script build, hướng dẫn biến môi trường và ghi chú giao diện E0/E1 trong kho mã | 28/12/2026 | Dự kiến: 28/12/2026 | [Repo MARSTRIAGE AI](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+| 3 | **Cảnh báo ngân sách & chi phí:** <br>&emsp; - Rà soát cảnh báo AWS Budgets, bảng chi phí và giả định chi phí chạy bản demo | 29/12/2026 | Dự kiến: 29/12/2026 | [AWS Billing & Cost Management](http://www.youtube.com/watch?v=-nT0iVJYNas) |
+| 4 | **FCJ workshop documentation:** <br>&emsp; - Review and refine the FCJ workshop around the E0 AWS workflow and the gated E1 review extension | 30/12/2026 | Dự kiến: 30/12/2026 | [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+| 5 | **Workshop prerequisites and cleanup:** <br>&emsp; - Review workshop prerequisites, practical steps, expected outputs and safe cleanup instructions | 31/12/2026 | Dự kiến: 31/12/2026 | [Terraform Destroy Tutorial](http://www.youtube.com/watch?v=lxjgxh5XzY0) <br> [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+| 6 | **Worklog and evidence review:** <br>&emsp; - Finalize worklog navigation and review the project evidence, release limitations and remaining tasks | 31/12/2026 | Dự kiến: 31/12/2026 | [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
 
-### Kết quả đạt được tuần 10 (dự kiến):
+### Thành tựu Tuần 10 (dự kiến):
 
-- Dự kiến: hoàn thành nội dung dự án và workshop nhất quán, liên hệ kiến thức AWS với ứng dụng.
-- Dự kiến: tài liệu mô tả rõ quy trình E0, điều kiện phát hành E1 và công việc kiểm chứng còn lại.
-- Dự kiến: hoàn tất rà soát minh chứng và danh sách các bước tiếp theo của nhóm.
+Tôi dự kiến hoàn tất tài liệu workshop FCJ song ngữ, kiểm tra lưu ý chi phí/dọn tài nguyên và xuất bản trọn bộ worklog lên GitHub Pages.
 
 ### Video học tập
 
-**AWS Certified Cloud Practitioner Certification Course 2026 (freeCodeCamp.org)** — Thanh toán, định giá và ôn tập Well-Architected.
+**AWS Billing & Cost Management (Domain 4): Budgets, Cost Explorer & Pricing Tools Explained** — Theo dõi chi phí và đặt cảnh báo cho môi trường thực hành.
 
-{{< youtube 7HKot-brXFE >}}
+{{< youtube -nT0iVJYNas >}}
+
+**Terraform Destroy Tutorial | Terminate EC2 Instances and Target Resources** — Thực hành thu hồi tài nguyên an toàn sau buổi demo.
+
+{{< youtube lxjgxh5XzY0 >}}

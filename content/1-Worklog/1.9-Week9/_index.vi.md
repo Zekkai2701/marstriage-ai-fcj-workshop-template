@@ -1,36 +1,46 @@
 ---
-title: "Nhật ký công việc tuần 9"
-date: 2026-12-14
+title: "Nhật ký công việc Tuần 9"
+date: 2026-12-21
 weight: 9
 chapter: false
-pre: " <b> 1.9. </b> "
+pre: "<b>1.9.</b> "
 ---
 
-**Thời gian:** 14/12/2026 – 18/12/2026
+**Thời gian:** 21/12/2026 – 27/12/2026
 
-### Mục tiêu tuần 9:
+### Mục tiêu Tuần 9:
 
-- Khảo sát các tài nguyên E1 được tách biệt và mô hình bảo mật theo nguyên tắc cấp quyền tối thiểu.
-- Hiểu việc đóng gói có khả năng tái lập và kiểm chứng triển khai tự động.
+- Đồng bộ tích hợp frontend, ranh giới môi trường và kiểm tra CI theo các cập nhật E1.
+- Giữ quy trình xác minh triển khai và xuất bản GitHub Pages gọn gàng với nguồn video mới đúng vai trò.
 
-### Công việc cần thực hiện trong tuần:
+### Công việc thực hiện trong tuần:
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | :---: | :--- | :---: | :---: | :--- |
-| 2 | **Khắc phục bảo mật RC6:** <br>&emsp; - Xem xét commit khắc phục bảo mật RC6 ngày 14/12 <br>&emsp; - phân tích các điều kiện cần đáp ứng trước khi triển khai | 14/12/2026 | 14/12/2026 | [Khắc phục bảo mật RC6](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/e70edbebae9dd11bf08c8b34b3b0edea05c83848) |
-| 3 | **Cô lập và bảo vệ tài nguyên:** <br>&emsp; - Tìm hiểu cách cô lập môi trường, bảo vệ tài nguyên và giới hạn phạm vi cấp quyền IAM | 15/12/2026 | 15/12/2026 | [Video 4](https://youtu.be/7xngnjfIlK4) <br> [Video 1](https://youtu.be/7HKot-brXFE) |
-| 4 | **Hạ tầng đánh giá DynamoDB:** <br>&emsp; - Xem xét hạ tầng DynamoDB phục vụ đánh giá E1 trong commit ngày 16/12 | 16/12/2026 | 16/12/2026 | [Hạ tầng đánh giá E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/9792f94d632f4a6e2c1c22c4c7f77d8c63eae7bf) |
-| 5 | **Cô lập AWS và CI bảo mật:** <br>&emsp; - Xem xét các commit ngày 17/12 về tài nguyên AWS tách biệt, tăng cường bảo mật backend, đóng gói Lambda và CI bảo mật | 17/12/2026 | 17/12/2026 | [Tài nguyên AWS tách biệt và backend E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/876c02ae9c8be1fd4168db3d7af66fe5e917dca4) <br> [Đóng gói Lambda và CI bảo mật E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/375e0fa7fc2147201a22c3ac693ea35934b98a05) |
-| 6 | **Kiểm chứng và công việc còn lại:** <br>&emsp; - Tổng hợp các kiểm tra hạ tầng và kiểm thử gói cục bộ đã được báo cáo <br>&emsp; - xác định công việc còn lại liên quan đến môi trường chạy đám mây và tích hợp frontend | 18/12/2026 | 18/12/2026 | [Tài nguyên AWS tách biệt và backend E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/876c02ae9c8be1fd4168db3d7af66fe5e917dca4) <br> [Đóng gói Lambda và CI bảo mật E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/375e0fa7fc2147201a22c3ac693ea35934b98a05) |
+| 2 | **RC6 & kiểm tra bảo mật UI:** <br>&emsp; - Rà soát ghi chú khắc phục RC6 và kiểm tra cách xử lý cấu hình/biến môi trường phía frontend | 21/12/2026 | 21/12/2026 | [AWS IAM Least Privilege](http://www.youtube.com/watch?v=oe2Cj6hMJUg) |
+| 3 | **Đa môi trường & đồng bộ build:** <br>&emsp; - Đối chiếu cách tách môi trường staging/production cho bản build web và cổng triển khai | 22/12/2026 | 22/12/2026 | [Terraform Multiple Environments](http://www.youtube.com/watch?v=J3xmsC5gWnA) |
+| 4 | **UI rà soát & hợp đồng API:** <br>&emsp; - Kiểm chứng cách client xử lý trạng thái rà soát E1, fallback lỗi và dữ liệu artifact | 23/12/2026 | 23/12/2026 | [GitHub Actions CI/CD](http://www.youtube.com/watch?v=R8_veQiYBjI) |
+| 5 | **Kiểm tra CI/CD & container:** <br>&emsp; - Rà soát kiểm tra tự động và tối ưu ảnh build đối chiếu với ghi chú đóng gói E1 | 24/12/2026 | 24/12/2026 | [Docker Multi-Stage Builds](http://www.youtube.com/watch?v=YXdvT02AYqE) |
+| 6 | **Sẵn sàng phát hành & đẩy Git:** <br>&emsp; - Tổng hợp các điểm tích hợp/frontend E1 còn lại và đẩy worklog hoàn chỉnh lên GitHub | 25/12/2026 | 25/12/2026 | [GitHub Actions CI/CD](http://www.youtube.com/watch?v=R8_veQiYBjI) |
 
-### Kết quả đạt được tuần 9:
+### Thành tựu Tuần 9:
 
-- Nhóm đã ghi nhận các tài nguyên DynamoDB, S3, SQS và IAM tách biệt dành cho E1, cùng kết quả chẩn đoán hạ tầng và môi trường chạy.
-- Đã xem xét minh chứng đóng gói Python Lambda có khả năng tái lập và CI kiểm thử hồi quy bảo mật ARM64.
-- Phân biệt các tài nguyên hỗ trợ đã được triển khai với worker E1 chưa được phê duyệt và việc tích hợp đám mây hoàn chỉnh.
+Tôi đã đồng bộ cấu hình frontend, kiểm tra CI/CD và ghi chú trạng thái rà soát E1 theo bản cập nhật mới, đồng thời tách rõ bước build/UI đã kiểm chứng khỏi các cổng triển khai E1 còn chờ duyệt.
 
 ### Video học tập
 
-**Complete Terraform Course — From Beginner to Pro (DevOps Directive)** — Nhiều môi trường, kiểm thử và CI/CD.
+**AWS least privilege explained: build a least-privilege IAM role with Access Analyzer** — Kiểm tra quyền tối thiểu cho ranh giới ứng dụng và CI.
 
-{{< youtube 7xngnjfIlK4 >}}
+{{< youtube oe2Cj6hMJUg >}}
+
+**GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker** — Tự động hóa kiểm tra và luồng phát hành.
+
+{{< youtube R8_veQiYBjI >}}
+
+**Optimize Docker Images with Multi-Stage Builds | Hands-On Tutorial** — Giảm kích thước build và thu hẹp bề mặt rủi ro.
+
+{{< youtube YXdvT02AYqE >}}
+
+**Terraform Multiple Environments: My Dev, Staging, Prod Setup** — Tách biệt an toàn giữa các môi trường.
+
+{{< youtube J3xmsC5gWnA >}}

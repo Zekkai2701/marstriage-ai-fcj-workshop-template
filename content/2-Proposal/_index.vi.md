@@ -14,160 +14,197 @@ pre: " <b> 2. </b> "
 
 ### 1. Tóm tắt điều hành
 
-MarsTriage AI là đề xuất dự án nhóm kết hợp thị giác máy tính, hạ tầng AWS và AI đáng tin cậy. Dự án hướng đến phân tích ảnh rover Sao Hỏa bằng semantic segmentation, đánh giá độ bất định của dự đoán và đánh dấu các trường hợp khó cần con người kiểm tra. Dashboard sẽ hiển thị kết quả phân vùng, bản đồ độ bất định, đề xuất review và bằng chứng xử lý.
+Nếu chỉ đủ thời gian kiểm tra một trong năm ảnh do xe tự hành trên sao Hỏa gửi về, **người đánh giá nên mở ảnh nào trước?** MarsTriage AI dùng SegFormer-B0 để phân vùng địa hình và làm nổi bật những vùng mà mô hình chưa chắc chắn. Người đánh giá có thể đối chiếu dự đoán với ảnh gốc và lưu bản chỉnh sửa riêng mà không ghi đè mặt nạ ban đầu.
 
-Dự án dự kiến sử dụng bộ dữ liệu NASA AI4MARS, khởi đầu với khoảng 1.000–2.000 ảnh. Sản phẩm chính là demo end-to-end có kết quả đánh giá mô hình thực tế và quy trình triển khai cloud có thể tái lập. Đây là bản đề xuất ban đầu, không phải báo cáo xác nhận kết quả đã hoàn thành.
+Trong thử nghiệm trên tập phát triển, quy tắc sàng lọc đã chọn **145 trong 690 ảnh (21,01%)**. Danh sách này chứa **44,53% tổng số ảnh có tỷ lệ lỗi từ 5% trở lên**. Nếu chọn ngẫu nhiên cùng số lượng ảnh, tỷ lệ thu được trung bình sẽ vào khoảng 21%. Nhóm vẫn cần đo xem người đánh giá thực sự sửa được bao nhiêu lỗi trong cùng một khoảng thời gian.
+
+**Tình trạng dự án.** Nhóm đã chạy mô hình trên CPU và thử quy trình đánh giá tại máy cá nhân. Đợt thử nghiệm AWS tại Sydney vẫn đang tạm dừng. Trước khi xác nhận hệ thống đã hoạt động từ đầu đến cuối trên AWS, nhóm cần thực hiện một lượt chạy mới đáp ứng các điều kiện ở mục 8.
 
 ### 2. Phát biểu vấn đề
 
 #### Vấn đề hiện tại
 
-Mô hình phân vùng có thể nhận diện soil, bedrock, sand và big rock, nhưng ảnh khó, vùng bị che khuất hoặc điều kiện thị giác thay đổi có thể làm dự đoán kém ổn định. Hệ thống chỉ hiển thị kết quả cuối dễ che khuất độ bất định và tạo sự tin tưởng quá mức.
+Mô hình gán một lớp địa hình cho từng điểm ảnh. Chẳng hạn, mô hình có thể nhầm một mảng đá nền với một tảng đá lớn. Đường biên trên ảnh phân vùng có thể trông rất rõ dù mô hình chưa chắc chắn. Ngược lại, mô hình cũng có thể dự đoán sai với độ tin cậy cao. Kiểm tra toàn bộ ảnh tốn thời gian, còn bỏ qua mọi ảnh không bị gắn cờ sẽ khiến một số lỗi lọt qua.
 
 #### Giải pháp
 
-MarsTriage AI sẽ tạo segmentation mask, uncertainty map và đề xuất có thể giải thích về việc tự động chấp nhận dự đoán hay yêu cầu con người kiểm tra. Bản ghi review sẽ tách biệt với nhãn ground truth gốc.
+Mô hình dự đoán bốn lớp địa hình trong bộ dữ liệu AI4MARS của NASA: đất, đá nền, cát và đá lớn. Với mỗi ảnh, mô hình tạo một mặt nạ phân vùng và một bản đồ độ bất định. Hệ thống dùng một điểm số để xếp thứ tự ảnh trong danh sách, còn bản đồ giúp người đánh giá xác định vùng cần xem kỹ.
 
-Câu hỏi nghiên cứu chính: **Liệu cơ chế review dựa trên độ bất định có giảm số dự đoán sai được tự động chấp nhận mà không chuyển quá nhiều ảnh cho con người kiểm tra hay không?**
+**Ví dụ: đá nền hay đá lớn?** Người đánh giá thấy một vùng được gán nhãn đá lớn. Khi đối chiếu lớp phủ với ảnh gốc, họ nhận ra vùng đó thuộc một mảng đá nền. Họ sửa nhãn và xuất tệp hiệu chỉnh có liên kết với ảnh đầu vào, dự đoán ban đầu và phiên bản mô hình. Họ cũng có thể duyệt mặt nạ đúng hoặc từ chối kết quả cần xem xét thêm.
+
+Ảnh có điểm dưới ngưỡng vẫn có thể chứa lỗi. Nhóm sẽ kiểm tra ngẫu nhiên một số ảnh trong nhóm này. Nguyên mẫu phục vụ nghiên cứu địa hình, không dùng để điều khiển xe tự hành.
+
+**Câu hỏi nghiên cứu:** với cùng số ảnh cần kiểm tra, việc ưu tiên theo độ bất định giúp người đánh giá sửa thêm bao nhiêu lỗi so với chọn ảnh ngẫu nhiên?
 
 #### Lợi ích và tỷ suất hoàn vốn (ROI)
 
-Quy trình đề xuất có thể hỗ trợ người review ưu tiên ảnh khó, tăng khả năng truy xuất nguồn gốc và đo lường sự đánh đổi giữa chất lượng dự đoán và khối lượng review. Dự án cũng tạo cơ hội thực hành thị giác máy tính trên AWS và quy trình kỹ thuật có thể tái lập. ROI tài chính chưa được định lượng trong đề xuất ban đầu, phụ thuộc vào chi phí xử lý và công sức review thực tế.
+Nhóm sẽ lập hai danh sách có cùng số ảnh từ tập dữ liệu dành riêng cho đánh giá. Một danh sách ưu tiên ảnh có độ bất định cao, danh sách còn lại chọn ảnh ngẫu nhiên. Người đánh giá ghi lại thời gian làm việc. Nhóm đối chiếu từng mặt nạ với nhãn tham chiếu trước và sau khi chỉnh sửa.
+
+| Câu hỏi | Cách đo |
+| --- | --- |
+| Danh sách ưu tiên có giúp phát hiện thêm lỗi không? | So sánh tỷ lệ ảnh có nhiều lỗi được phát hiện khi kiểm tra cùng số ảnh. |
+| Người đánh giá có sửa được nhiều lỗi hơn không? | Lấy số điểm ảnh sửa đúng trừ số điểm ảnh bị sửa sai, rồi chia cho số giờ đánh giá. |
+| Những lỗi nào vẫn bị bỏ sót? | Đo tỷ lệ lỗi theo từng lớp địa hình trong mẫu ảnh không bị gắn cờ, đặc biệt là lớp đá lớn. |
+| Mỗi kết quả có chi phí bao nhiêu? | Chia tổng chi phí thử nghiệm, kể cả các lần chạy lỗi, cho số tác vụ đã xác minh đủ 13 tệp. |
+
+Thử nghiệm này giúp đánh giá hiệu quả của việc ưu tiên ảnh. Để tính tỷ suất hoàn vốn, nhóm còn cần đo thời gian tiết kiệm được, đơn giá nhân công và chi phí vận hành thực tế.
 
 ### 3. Kiến trúc giải pháp
 
-Giải pháp đề xuất áp dụng kiến trúc hướng sự kiện trên AWS để upload ảnh lớn và inference kéo dài không làm chặn API tương tác với người dùng. Thiết kế giữ EventBridge và Step Functions từ đề xuất ban đầu, đồng thời bổ sung Cognito, kiểm soát quyền sở hữu job và xử lý lỗi có kiểm soát. Region AWS và phương thức hosting frontend vẫn cần được chốt.
+Người đánh giá đăng nhập, tải lên một ảnh từ xe tự hành và xem lớp phủ địa hình ngay trong thẻ trình duyệt hiện tại. Trình duyệt gửi và nhận tệp trực tiếp qua Amazon S3. Review API quản lý tác vụ và cấp quyền truy cập mà không cần chờ mô hình chạy xong.
 
-**Sơ đồ kiến trúc**
+#### Kiến trúc AWS đề xuất
 
-![Kiến trúc AWS đề xuất cho MARSTRIAGE-AI](../../images/2-Proposal/mars-triage-aws-architecture.png)
+![Review API gọi hàm điều phối để gửi mã tác vụ vào SQS và khởi chạy một tác vụ suy luận trên Fargate.](../../images/2-Proposal/mars-triage-aws-architecture.webp)
 
-*Sơ đồ kiến trúc đề xuất sử dụng biểu tượng dịch vụ AWS, không phải danh sách tài nguyên đã triển khai. Mũi tên liền thể hiện yêu cầu, dữ liệu hoặc thứ tự workflow; mũi tên nét đứt thể hiện đường kiểm soát, truy cập hoặc xử lý lỗi.*
+[Xem sơ đồ kiến trúc ở kích thước gốc](../../images/2-Proposal/mars-triage-aws-architecture.webp)
+
+Nhóm đề xuất triển khai tại khu vực Châu Á Thái Bình Dương (Sydney), ap-southeast-2. Các mũi tên từ 1 đến 9 mô tả một lượt xử lý ảnh. Đường nét chấm thể hiện quy trình giám sát thời gian chạy độc lập.
 
 #### Quy trình hoạt động end-to-end
 
-![Quy trình hoạt động end-to-end đề xuất](../../images/2-Proposal/mars-triage-end-to-end-workflow.png)
+![Trình duyệt báo đã tải ảnh lên S3. Review API xác minh phiên bản ảnh, sau đó hàm điều phối gửi mã tác vụ vào SQS và khởi chạy Fargate. Tiến trình suy luận đọc ảnh từ S3 và ghi 13 tệp kết quả.](../../images/2-Proposal/mars-triage-end-to-end-workflow.webp)
 
-*Hình: Quy trình đề xuất từ xác thực và tải ảnh đến kết quả inference và kiểm tra bởi con người.*
+[Xem sơ đồ quy trình ở kích thước gốc](../../images/2-Proposal/mars-triage-end-to-end-workflow.webp)
 
-1. Người dùng đăng nhập thông qua Amazon Cognito user pool.
-2. Dashboard gọi API Gateway qua HTTPS với access token. JWT authorizer xác thực token; API Lambda kiểm tra quyền sở hữu job, tạo bản ghi job trên DynamoDB và trả về job ID cùng URL upload S3 có thời hạn ngắn.
-3. Trình duyệt upload ảnh được phép trực tiếp vào input bucket riêng tư qua presigned URL; dữ liệu ảnh không đi qua API Gateway.
-4. Sự kiện S3 Object Created được lọc bởi EventBridge rule giới hạn theo input bucket và prefix cho phép.
-5. EventBridge khởi chạy AWS Step Functions Standard workflow. Workflow kiểm tra job ID/định danh object và cập nhật trạng thái có điều kiện để tránh xử lý trùng lặp.
-6. Lambda thuộc bước tiền xử lý kiểm tra tệp thực tế, chuẩn bị dữ liệu inference và lưu dữ liệu trung gian trên S3 khi cần.
-7. Step Functions sử dụng tích hợp RunTask đồng bộ để khởi chạy ECS task trên AWS Fargate và chờ hoàn thành. Task lấy image đã được quản lý phiên bản từ ECR và đọc dữ liệu S3 được cấp quyền. Lambda container vẫn là phương án thay thế nếu benchmark chứng minh phù hợp.
-8. Inference task ghi segmentation mask và uncertainty map vào results bucket riêng tư. Workflow xác minh hoàn thành và lưu vị trí kết quả, phiên bản model, quyết định review và trạng thái vào DynamoDB.
-9. Dashboard định kỳ truy vấn API job đã xác thực và sử dụng presigned GET URL có quyền, thời hạn ngắn để lấy kết quả. Dữ liệu human review được lưu tách biệt với ground truth.
+**Thành phần nào khởi chạy tiến trình suy luận?** Hàm điều phối thực hiện hai lệnh riêng: gửi mã tác vụ vào Amazon SQS (6), sau đó gọi `RunTask` của ECS (7). Việc tải ảnh lên S3 không tự khởi chạy tiến trình.
+
+1. **Đăng nhập.** Người đánh giá chọn ảnh PNG hoặc JPEG rồi đăng nhập qua Amazon Cognito bằng OAuth 2.0 với PKCE. Giao diện nhận mã truy cập để gọi API.
+2. **Tạo tác vụ.** Trình duyệt gửi JWT đến Amazon API Gateway. Sau khi API Gateway xác thực mã, hàm Lambda Review API kiểm tra quyền của người dùng, lưu bản ghi vào DynamoDB rồi trả về mã tác vụ và URL có chữ ký để tải ảnh lên S3.
+3. **Truyền tệp trực tiếp.** Trình duyệt tải ảnh lên S3 bằng URL có chữ ký cho phương thức `PUT` rồi báo cho Review API biết ảnh đã tải xong. Mũi tên ngược chiều thể hiện bước tải về sau khi có kết quả, khi đó trình duyệt dùng URL có chữ ký cho phương thức `GET`.
+4. **Xác minh phiên bản ảnh.** Review API gọi `HeadObject` của S3 để kiểm tra tệp đã tải lên, sau đó lưu mã phiên bản và mã băm SHA-256. Tiến trình suy luận phải đọc đúng phiên bản này, kể cả khi người dùng tải ảnh mới lên cùng một khóa S3.
+5. **Kiểm tra điều kiện chạy.** Review API gọi bất đồng bộ hàm Lambda điều phối. Hàm này kiểm tra trạng thái tác vụ, khóa thực thi, hạn mức ngày và tín hiệu định kỳ của hàm giám sát trong DynamoDB. Nếu bất kỳ điều kiện nào không đạt, hàm không khởi chạy tác vụ.
+6. **Đưa mã tác vụ vào hàng đợi.** Hàm điều phối gửi mã tác vụ đến Amazon SQS. Ảnh vẫn nằm trên S3. SQS chuyển các thông báo gặp lỗi nhiều lần sang hàng đợi lỗi (DLQ).
+7. **Khởi chạy tiến trình suy luận.** Hàm điều phối gọi `RunTask` của Amazon ECS để chạy một tác vụ trên AWS Fargate. Tác vụ lấy ảnh container RC8 từ kho riêng trên Amazon ECR. Trong lúc container khởi động, mã tác vụ vẫn nằm trong SQS.
+8. **Đọc hàng đợi.** Tiến trình suy luận truy vấn SQS để lấy mã tác vụ rồi cập nhật DynamoDB có điều kiện để nhận quyền xử lý. Thao tác này ngăn thông báo trùng ghi đè dự đoán đã hoàn tất.
+9. **Chạy mô hình.** Tiến trình đọc đúng phiên bản ảnh đã xác minh trên S3, chạy SegFormer-B0 rồi lưu 13 tệp kết quả, gồm mặt nạ phân vùng, ảnh chồng lớp và bản đồ độ bất định. Tiến trình cập nhật trạng thái tác vụ trong DynamoDB trước khi xác nhận đã xử lý thông báo SQS.
+
+**Xem kết quả.** Giao diện định kỳ hỏi Review API về trạng thái tác vụ. Khi tác vụ hoàn tất, API kiểm tra quyền sở hữu rồi cấp liên kết tải xuống. Trình duyệt tải đủ 13 tệp từ S3, kiểm tra mã băm và hiển thị lớp phủ. Người đánh giá có thể lưu bản hiệu chỉnh riêng mà không thay đổi dự đoán ban đầu.
+
+**Giám sát thời gian chạy.** Mỗi phút, EventBridge gọi hàm Lambda giám sát. Hàm này ghi tín hiệu định kỳ vào DynamoDB. Khi phát hiện tác vụ đã chạy ít nhất 630 giây (10 phút 30 giây), hàm gửi yêu cầu `StopTask`. Tại mốc đó, tác vụ còn 90 giây trong ngân sách 12 phút. Vì hàm kiểm tra theo lịch, nhóm cần ghi nhận thời điểm tác vụ thực sự dừng.
 
 #### Các dịch vụ AWS sử dụng
 
-| Dịch vụ AWS | Mục đích dự kiến |
-|---|---|
-| Amazon Cognito | Xác thực người dùng và cấp token. |
-| Amazon API Gateway và AWS Lambda | Phân quyền yêu cầu, kiểm tra quyền sở hữu job, API upload, trạng thái và review. |
-| Amazon S3 | Lưu input, dữ liệu trung gian và kết quả riêng tư với mã hóa, quyền truy cập giới hạn và lifecycle. |
-| Amazon EventBridge | Định tuyến sự kiện upload S3 đã lọc tới workflow. |
-| AWS Step Functions | Điều phối bất đồng bộ, retry lỗi tạm thời và ghi trạng thái cuối. |
-| Amazon ECS và AWS Fargate | Chạy inference task container theo nhu cầu trong private subnet của VPC, không có IP công khai. |
-| Amazon ECR | Lưu image inference theo phiên bản. |
-| Amazon DynamoDB | Lưu job ID, chủ sở hữu, trạng thái, metadata kết quả và quyết định review. |
-| Amazon SQS | Nhận lỗi EventBridge gửi sự kiện tới target thông qua dead-letter queue (DLQ). |
-| Amazon CloudWatch | Thu thập log, metric API, workflow và inference; cảnh báo lỗi và job thất bại. |
-| AWS IAM và Amazon VPC | Tách quyền dịch vụ và giới hạn truy cập mạng của worker. |
-| Amazon Bedrock (tùy chọn) | Diễn giải kết quả có căn cứ sau khi MVP được kiểm chứng và ngân sách được duyệt. |
+| Thành phần | Chức năng |
+| --- | --- |
+| Amazon Cognito và Amazon API Gateway | Cognito xử lý đăng nhập bằng OAuth 2.0 với PKCE. API Gateway xác thực JWT cho từng yêu cầu cần phân quyền. |
+| AWS Lambda | Tách Review API, hàm điều phối và hàm giám sát thời gian chạy thành ba hàm riêng. |
+| Amazon DynamoDB | Lưu chủ sở hữu, trạng thái tác vụ, khóa thực thi, hạn mức ngày và tín hiệu giám sát. |
+| Amazon S3 | Lưu ảnh đầu vào có phiên bản và 13 tệp kết quả. Trình duyệt truyền tệp qua URL có chữ ký. |
+| Amazon SQS | Chỉ lưu mã tác vụ. Chuyển thông báo lỗi nhiều lần sang hàng đợi lỗi. |
+| Amazon ECS trên AWS Fargate và Amazon ECR | Amazon ECR lưu ảnh container RC8 trong kho riêng. Amazon ECS chạy tiến trình suy luận trên Fargate trong Amazon VPC. |
+| Amazon EventBridge và Amazon CloudWatch Logs | EventBridge gọi hàm giám sát mỗi phút. CloudWatch Logs thu thập nhật ký của các hàm Lambda và tác vụ ECS. |
+| AWS IAM | Cấp vai trò riêng cho từng hàm và tiến trình suy luận. |
 
 #### Thiết kế thành phần theo AWS Well-Architected
 
-- **Bảo mật:** yêu cầu access token Cognito và kiểm tra quyền sở hữu job tại API; chặn truy cập S3 công khai, mã hóa object và metadata, dùng presigned URL ngắn hạn theo object, cấu hình CORS giới hạn và tách IAM Role tối thiểu cho API, workflow, ECS task và execution. Dùng GitHub Actions OIDC thay cho access key dài hạn.
-- **Độ tin cậy:** xác định trạng thái job (chờ upload, đang xử lý, thành công, cần review hoặc thất bại), claim job có điều kiện, retry giới hạn với backoff cho lỗi tạm thời và Catch ghi lỗi cuối. EventBridge DLQ xử lý lỗi gửi sự kiện; lỗi thực thi workflow phải có nhánh xử lý riêng.
-- **Mạng:** Fargate chạy trong private subnet và cấu hình đường truy cập cần thiết tới ECR, S3, CloudWatch Logs qua VPC endpoint hoặc NAT theo yêu cầu kết nối và chi phí. Worker không cần endpoint inbound công khai. Availability Zone và chi phí mạng sẽ được rà soát trước khi triển khai.
-- **Hiệu năng và chi phí:** lựa chọn Lambda container hay ECS Fargate theo bộ nhớ, kích thước model, thời gian chạy và chi phí đo thực tế. Truyền ảnh ngoài API, chỉ inference theo nhu cầu, giới hạn concurrency và áp dụng quy tắc lưu giữ.
-- **Vận hành:** sử dụng log có cấu trúc kèm job ID, CloudWatch metric và alarm, container theo phiên bản, triển khai có thể tái lập và smoke test. Ghi nhận tỷ lệ job thành công, độ trễ và tỷ lệ review, thiết lập cleanup và rollback.
-
-**Tài liệu kiến trúc:** [AWS Serverless Applications Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/general-design-principles.html) · [API Gateway JWT authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [Tích hợp Step Functions với ECS/Fargate](https://docs.aws.amazon.com/step-functions/latest/dg/connect-ecs.html) · [ECS VPC endpoints](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/vpc-endpoints.html). Biểu tượng: [AWS Labs AWS Icons for PlantUML](https://github.com/awslabs/aws-icons-for-plantuml).
+- **Phân quyền:** chặn truy cập công khai vào S3 và kiểm tra chủ sở hữu trước khi cấp liên kết. Dùng tài khoản thứ hai để xác nhận không thể tải tệp của người khác.
+- **Khôi phục:** dùng thao tác ghi có điều kiện trên DynamoDB để tránh xử lý trùng. Nếu tiến trình dừng khi chưa ghi đủ tệp, không công bố kết quả dở dang. Kiểm tra bản ghi tác vụ và nhật ký trước khi thử lại.
+- **Vận hành:** đối chiếu mã tác vụ từ API đến nhật ký xử lý. Kiểm tra tín hiệu giám sát trước khi chạy và xác nhận tác vụ quá hạn thực sự dừng sau khi hệ thống gửi yêu cầu.
 
 ### 4. Triển khai kỹ thuật
 
 #### Các giai đoạn triển khai
 
-1. Kiểm tra bộ dữ liệu NASA AI4MARS, giấy phép và chọn subset có nhãn.
-2. Chuẩn bị cặp ảnh/mask, tách riêng train, validation và test set.
-3. Huấn luyện mô hình phân vùng baseline, đánh giá và xác lập ngưỡng review trên validation set.
-4. Xây dựng pipeline AWS từ upload, tiền xử lý, inference đến lưu kết quả.
-5. Xây dựng dashboard, thiết lập CI, đóng gói container và hướng dẫn triển khai.
-6. Kiểm thử toàn bộ pipeline, đo hiệu năng, viết hướng dẫn workshop và quy trình cleanup.
+1. **Chuẩn bị dữ liệu.** Chia dữ liệu theo địa điểm và chặng di chuyển của xe tự hành. Kiểm tra ảnh trùng giữa các tập và bỏ qua điểm ảnh không có nhãn khi chấm điểm.
+2. **Chọn mô hình.** So sánh các mô hình trên tập xác thực. Tính mIoU bằng cách lấy trung bình tỷ lệ diện tích giao trên diện tích hợp giữa vùng dự đoán và vùng tham chiếu của từng lớp. Báo cáo riêng kết quả của lớp đá lớn.
+3. **Đặt quy tắc sàng lọc.** Lấy trung bình 10% giá trị entropy chuẩn hóa cao nhất trên toàn bộ đầu ra trước khi hiệu chỉnh, kể cả vùng đệm. Gắn cờ nếu điểm đạt từ `0.5229944672944172` trở lên. Giữ nguyên quy tắc này khi đánh giá, tách biệt với độ tin cậy đã hiệu chỉnh theo nhiệt độ.
+4. **Kiểm tra tại máy cá nhân.** Chạy mô hình trên CPU, so sánh mặt nạ, ảnh chồng lớp và bản đồ độ bất định với kết quả tham chiếu. Lưu bản hiệu chỉnh và xác nhận dự đoán gốc không thay đổi.
+5. **Kiểm tra trên AWS sau khi được phê duyệt.** Ghi lại mã tác vụ, phiên bản ảnh, thông báo trong hàng đợi, ARN của tác vụ ECS và mã băm các tệp đầu ra cho cùng một ảnh. Gửi lại xác nhận tải lên và kiểm tra rằng không có tác vụ thứ hai khởi chạy. Khi thử nghiệm quá hạn, đối chiếu nhật ký giám sát với thời điểm ECS thực sự dừng tác vụ.
+
+#### Người đánh giá nhận được gì?
+
+Với mỗi ảnh đầu vào, tiến trình chạy E1 tạo **13 tệp kết quả**. Người đánh giá có thể xem lớp phủ và bản đồ độ bất định trước. Các tệp còn lại giúp nhóm đối chiếu dự đoán và kiểm tra các giá trị hiển thị trên giao diện.
+
+| Nhóm kết quả | Số tệp | Mục đích |
+| --- | ---: | --- |
+| Ảnh đã đổi kích thước, mặt nạ mã lớp, mặt nạ màu và ảnh chồng lớp | 4 | Đối chiếu nhãn dự đoán với ảnh mà mô hình đã xử lý. |
+| Mảng entropy gốc và ảnh xem trước | 2 | Xem các giá trị độ bất định dùng để ưu tiên ảnh. |
+| Độ tin cậy và entropy sau hiệu chỉnh, mỗi loại gồm một mảng và một ảnh xem trước | 4 | Xem độ tin cậy mà không thay đổi quy tắc sàng lọc. |
+| Mảng chỉ số địa hình cần chú ý và ảnh xem trước | 2 | Khảo sát ảnh hưởng của trọng số từng lớp. Chỉ số này không đánh giá mức độ an toàn. |
+| Siêu dữ liệu kết quả | 1 | Đối chiếu kết quả với mô hình và cấu hình xử lý. |
+
+Bản chỉnh sửa của người đánh giá nằm ngoài 13 tệp này. Nhóm lưu riêng nhãn tham chiếu, dự đoán và bản chỉnh sửa. Mỗi lần đánh giá cần ghi lại mã tác vụ, phiên bản ảnh, mã băm mô hình và quyết định để người khác có thể kiểm tra lại.
 
 #### Yêu cầu kỹ thuật
 
-- **Dữ liệu:** khởi đầu với khoảng 1.000–2.000 ảnh; ưu tiên một rover và ảnh có nhãn đầy đủ. Bỏ qua pixel không có nhãn khi đánh giá.
-- **Mô hình:** semantic segmentation baseline, độ bất định theo pixel và cơ chế quyết định review. AI4MARS không có sẵn nhãn cần con người review.
-- **Đánh giá:** IoU từng lớp, mIoU, precision/recall và confusion matrix; tỷ lệ chuyển review, calibration và lỗi còn lại trong các dự đoán được chấp nhận. Không dùng test set để chọn ngưỡng.
-- **Cloud và bảo mật:** S3 riêng tư, presigned upload, IAM least privilege, không hard-code credential và giám sát job.
-- **DevOps:** GitHub Actions chạy lint, pytest và Docker build; lưu image theo commit SHA trên ECR. CD dự kiến có approval, smoke test và rollback; đề xuất sử dụng Terraform hoặc AWS CDK cùng OIDC và IAM Role.
-- **Phạm vi MVP:** kiểm tra dataset, segmentation, uncertainty scoring, AWS inference, dashboard, CloudWatch, CI, ECR image và demo. Full review queue, risk–coverage, calibration mở rộng, CD tự động và Bedrock là mục tiêu bổ sung.
-- **Ngoài phạm vi:** điều hướng rover thực tế, video thời gian thực, huấn luyện liên tục, production SLA và hỗ trợ mọi rover ngay từ đầu.
+**Cấu hình suy luận.** Nhóm đóng gói mô hình SegFormer-B0 E1 với đầu vào 256 × 256 điểm ảnh vào bản dựng container RC8 trong kho riêng. Tác vụ ECS dự kiến chạy trên AWS Fargate với Linux ARM64, 2 vCPU và 4 GiB bộ nhớ. Trước khi thử nghiệm tại Sydney (`ap-southeast-2`), nhóm cần rà soát kế hoạch Terraform, ghi lại mã băm của ảnh container và kiểm tra kết nối đến ECR, SQS, S3, DynamoDB và CloudWatch Logs.
+
+**Kiểm tra trước khi phát hành.** Nhóm chạy kiểm thử đơn vị và so sánh kết quả trong container với kết quả tham chiếu tại máy cá nhân trước khi duyệt bản dựng. Ghi lại mã commit Git cùng mã băm trên ECR. Giữ mã băm và định nghĩa tác vụ của phiên bản trước để có thể khôi phục nếu kết quả khác nhau. Bản dựng thành công không tự động cho phép chạy trên AWS.
+
+**Phạm vi bằng chứng:** giao diện trong tài liệu hiển thị kết quả đã lưu từ Sydney. Ảnh chụp cấu hình AWS cho thấy một hàm Lambda có giới hạn chạy đồng thời bằng 0. Các ảnh này chưa chứng minh E1 vừa chạy thành công trên AWS. [Ghi chú về điều kiện triển khai](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/138f6c4eb5f924b21b18bf706b643e0023e37bc3/README.md#deployment-readiness) nêu các kiểm tra còn lại về quyền dùng khóa mã hóa, thao tác ghi bị trễ và khả năng khôi phục.
 
 ### 5. Lộ trình và cột mốc
 
-Các mốc dự kiến trong bản đề xuất ban đầu:
+Mỗi mốc trong kế hoạch ban đầu có một đầu ra cụ thể. Các ngày dưới đây không phải ngày nghiệm thu thực tế.
 
-| Thời gian dự kiến (2026) | Kết quả cần hoàn thành |
-|---|---|
-| 06–12/11 | Kiểm tra dataset, thống nhất đề xuất, kiến trúc và phạm vi AWS. |
-| 13–22/11 | Segmentation baseline, đánh giá và uncertainty scoring. |
-| 23/11–02/12 | AWS ingestion, inference, giám sát và ECR. |
-| 03–09/12 | Dashboard, CI/CD, smoke test, benchmark và rà soát chi phí. |
-| 10–15/12 | Demo, ảnh minh chứng, hướng dẫn workshop, cleanup và báo cáo. |
+| Thời gian dự kiến năm 2026 | Hạng mục | Bằng chứng cần có |
+| --- | --- | --- |
+| 06–12/11 | Dữ liệu và thiết kế | Cách chia dữ liệu, phạm vi và sơ đồ kiến trúc |
+| 13–22/11 | Mô hình và quy tắc sàng lọc | Kết quả xác thực và ngưỡng đã chốt |
+| 23/11–02/12 | Tích hợp AWS | Sau khi được duyệt, đối chiếu mã tác vụ với phiên bản tệp S3, ARN của tác vụ ECS và 13 tệp đầu ra. Nếu chưa được duyệt, liệt kê các bước còn chờ kiểm tra. |
+| 03–09/12 | Giao diện và kiểm thử | Bản hiệu chỉnh đã xuất, kết quả thử lại và thời gian xử lý |
+| 10–15/12 | Trình diễn và bàn giao | Bản chạy thử có thể tái hiện, bảng chi phí và biên bản dọn dẹp |
 
-Đây là mốc kế hoạch của đề xuất ban đầu, không phải ngày hoàn thành đã được xác minh.
+Nhóm học máy phụ trách mô hình và đánh giá. Người triển khai AWS xác nhận cấu hình và thu thập bằng chứng vận hành. Nhóm giao diện kiểm tra thao tác trên trình duyệt. Trưởng nhóm rà soát kết quả trước khi cho phép thử nghiệm trên AWS.
 
 ### 6. Ước tính ngân sách
 
-Bản đề xuất ban đầu chưa cung cấp Region chính thức, lưu lượng dự kiến hoặc tổng chi phí từ AWS Pricing Calculator. Nhóm sẽ xác định ngân sách tối đa và tính chi phí theo cấu hình được chọn trước khi triển khai.
+**Hạn mức thử nghiệm.** Nhóm dự kiến chỉ chạy một tác vụ tại một thời điểm, dành 12 phút cho mỗi tác vụ và giới hạn 10 lượt mỗi ngày (UTC+7). Trong 30 ngày, nhóm có thể xử lý 300 ảnh. Nếu mỗi tác vụ chạy đủ 12 phút, tổng thời gian là 60 giờ tác vụ, chưa tính các lần thử lại.
 
-| Hạng mục | Căn cứ ước tính dự kiến |
-|---|---|
-| S3 | Dung lượng ảnh, kết quả, request và truyền dữ liệu. |
-| API Gateway và Lambda | Lượng API, bộ nhớ và thời gian chạy function. |
-| EventBridge, Step Functions và SQS DLQ | Số sự kiện, chuyển trạng thái và request hàng đợi. |
-| Cognito | Số người dùng hoạt động và các tính năng xác thực. |
-| VPC | Chi phí VPC endpoint hoặc NAT và truyền dữ liệu nếu cần. |
-| Lambda container hoặc ECS Fargate | Workload inference, bộ nhớ, CPU và thời gian xử lý mỗi ảnh. |
-| DynamoDB | Bản ghi job/review, request đọc ghi và lưu trữ. |
-| ECR và CloudWatch | Lưu container image, log, metric và thời gian lưu giữ. |
-| Bedrock (tùy chọn) | Request hoặc token của model nếu kích hoạt. |
-| **Tổng chi phí ước tính mỗi tháng** | **Chờ ước tính AWS Pricing Calculator.** |
+**Thời gian chạy thử.** Với cùng 300 ảnh và một tác vụ cho mỗi ảnh, tổng thời gian là 5 giờ nếu mỗi tác vụ chạy 60 giây, 10 giờ nếu chạy 120 giây và 25 giờ nếu chạy 300 giây. Nhóm đo từ lúc khởi chạy đến khi tác vụ dừng hẳn, kể cả lúc khởi động. Đây là số giờ sử dụng ước tính, chưa phải chi phí trên hóa đơn.
 
-Ưu tiên inference theo nhu cầu, giới hạn dung lượng dataset tải lên, chính sách lưu giữ và giám sát ngân sách. Chi phí thực tế sẽ được ghi nhận trong quá trình kiểm thử; giá ước tính không phải hóa đơn thực tế.
+**Kịch bản mở rộng.** [Mô phỏng chi phí của dự án](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/138f6c4eb5f924b21b18bf706b643e0023e37bc3/README.md#local-performance-and-cost) giả định **1.000 tác vụ mỗi ngày trong 30 ngày**, lưu dữ liệu trong 30 ngày và chạy một tác vụ Fargate cho mỗi ảnh với 2 vCPU và 4 GiB bộ nhớ. Mô phỏng dùng đơn giá minh họa cho khu vực Sydney. Thời gian khởi động, xử lý và kết thúc tác vụ ảnh hưởng trực tiếp đến chi phí.
 
-[AWS Pricing Calculator](https://calculator.aws/)
+| Thời gian tồn tại của tác vụ | Tổng số giờ tác vụ mỗi tháng | Chi phí ước tính một phần (USD/tháng) |
+| --- | --- | --- |
+| 60 giây | 500 | 54,10 |
+| 120 giây | 1.000 | 103,10 |
+| 300 giây | 2.500 | 250,10 |
+
+Ở mức 120 giây, 30.000 lượt xử lý tương ứng với 1.000 giờ tác vụ. Mô phỏng tính chi phí xử lý cùng một số khoản lưu trữ, yêu cầu, hàng đợi, API, cơ sở dữ liệu, thực thi hàm và tiếp nhận nhật ký. Các khoản chưa tính gồm hạ tầng mạng, truyền dữ liệu, lưu ảnh container, xác thực, truy vấn hàng đợi khi không có việc và lưu nhật ký dài hạn. Đây là số liệu mô phỏng, chưa phải hóa đơn hay báo giá đã xác minh theo khu vực.
+
+Trước khi chạy thử, nhóm cần kiểm tra đơn giá trên [AWS Pricing Calculator](https://calculator.aws/), xác nhận người nhận cảnh báo ngân sách và giới hạn số ảnh thử nghiệm. Sau đó, dùng thời gian chạy và hóa đơn thực tế để tính chi phí cho mỗi tác vụ thành công, kể cả các lần thử lại.
 
 ### 7. Đánh giá rủi ro
 
-| Rủi ro | Biện pháp giảm thiểu |
-|---|---|
-| Chất lượng dữ liệu hạn chế hoặc nhãn không hợp lệ | Kiểm tra dataset, tách tập dữ liệu rõ ràng và bỏ qua pixel không có nhãn. |
-| Dự đoán quá tự tin | Hiệu chỉnh ngưỡng review và đánh giá lỗi trên tập test độc lập. |
-| Khối lượng human review quá lớn | Đo tỷ lệ chuyển review và sự đánh đổi giữa chất lượng và độ bao phủ. |
-| Lỗi inference hoặc hạ tầng | Benchmark runtime, giám sát lỗi, retry có kiểm soát và lưu trạng thái job. |
-| Truy cập dữ liệu trái phép | IAM least privilege, S3 riêng tư và tránh credential dài hạn. |
-| Vượt ngân sách | Chốt ngân sách, theo dõi mức sử dụng và cleanup tài nguyên không dùng. |
-| Thiếu thời gian hoặc mở rộng phạm vi | Ưu tiên MVP; hoãn Bedrock, đánh giá nâng cao và chức năng review mở rộng. |
+| Rủi ro | Cách phát hiện và xử lý |
+| --- | --- |
+| Mô hình dự đoán sai với độ tin cậy cao | Kiểm tra ngẫu nhiên các ảnh không bị gắn cờ và thống kê lỗi theo từng lớp địa hình. |
+| Danh sách ưu tiên vượt quá thời gian có thể dành cho việc kiểm tra | Ghi số ảnh bị gắn cờ và số phút kiểm tra mỗi ảnh. Nếu nhóm không đủ thời gian, so sánh các ngưỡng khác trên tập xác thực trước đợt đánh giá tiếp theo. |
+| Bản chỉnh sửa ghi đè dự đoán gốc | Xuất tệp hiệu chỉnh, sau đó đối chiếu mã băm của dự đoán gốc với giá trị đã lưu. Giữ cả hai phiên bản và lịch sử đánh giá. |
+| Kết quả bị trùng hoặc thiếu | Gửi lại thông báo SQS và ngắt tiến trình thử nghiệm. Xác nhận mỗi phiên bản ảnh chỉ có một bộ kết quả hoàn chỉnh và giao diện không hiển thị kết quả dở dang. |
+| Tác vụ chạy quá hạn | Dùng tiến trình thử nghiệm chạy chậm. Đối chiếu tín hiệu giám sát, lúc gửi yêu cầu StopTask và thời điểm dừng thực tế. Kiểm tra rằng hàm điều phối không khởi chạy tác vụ mới khi tín hiệu đã quá cũ. |
+| Người khác xem được kết quả | Thử bằng tài khoản thứ hai. Từ chối yêu cầu trái phép trước khi cấp liên kết. |
+| Kết quả trên AWS khác kết quả tại máy cá nhân | So sánh cùng ảnh đầu vào, mã băm mô hình và các tệp đầu ra. Làm rõ sai khác trước khi nghiệm thu. |
+| Tài nguyên tiếp tục phát sinh phí | Kiểm tra tác vụ đang chạy, các phiên bản tệp, nhật ký và tài nguyên mạng. Đối chiếu chi phí sau khi dọn dẹp. |
 
-**Kế hoạch dự phòng:** nếu inference trên cloud không phù hợp với ngân sách hoặc tiến độ, thử runtime thay thế, giữ baseline local và thu hẹp demo thay vì tuyên bố có kết quả cloud chưa được xác minh.
+Nếu chưa được duyệt chạy trên AWS, nhóm có thể trình diễn tại máy cá nhân và ghi rõ đâu là kết quả đám mây đã lưu. Bản trình diễn cục bộ không thay thế được phép thử trên AWS.
 
 ### 8. Kết quả kỳ vọng
 
 #### Cải tiến kỹ thuật
 
-- Mô hình phân vùng baseline có thể tái lập và đánh giá trên test set độc lập.
-- Cơ chế đề xuất tự động chấp nhận hoặc human review dựa trên độ bất định.
-- Demo AWS hoàn chỉnh từ upload ảnh đến hiển thị kết quả với metadata job và bằng chứng giám sát.
-- Tài liệu triển khai, kiểm chứng và cleanup cùng CI và container theo phiên bản.
+**Mốc so sánh mô hình.** E1 đạt mIoU 83,11% trên tập xác thực, nhỉnh hơn E0 ở mức 83,04%. Trên tập kiểm thử chính (`test_min3`), E1 đạt 76,97%, còn DeepLabV3+ đạt 83,35%. Riêng lớp đá lớn, IoU của E1 là 22,88%. Nhóm giữ E1 cho thí nghiệm sàng lọc theo quy tắc chọn mô hình trên tập xác thực và báo cáo cả kết quả tốt hơn của DeepLabV3+ trên tập kiểm thử.
+
+**Kết quả sàng lọc.** Nhóm xếp một ảnh vào nhóm có tỷ lệ lỗi cao nếu mô hình dự đoán sai ít nhất 5% số điểm ảnh có nhãn. Bảng dưới đây cho biết các lỗi xuất hiện trong danh sách ưu tiên trước khi người đánh giá sửa mặt nạ.
+
+| Chỉ số | Kết quả trên tập phát triển |
+| --- | ---: |
+| Số ảnh được chọn | 145 trên 690 (21,01%) |
+| Tỷ lệ ảnh có nhiều lỗi được chọn trên tổng số ảnh có nhiều lỗi | 44,53% |
+| Tỷ lệ kỳ vọng khi chọn ngẫu nhiên 145 ảnh | 21,01% |
+| Tỷ lệ ảnh có nhiều lỗi nằm ngoài danh sách | 55,47% |
+| Trong tất cả điểm ảnh bị gán nhầm thành đá lớn, tỷ lệ nằm trong danh sách ưu tiên | 80,92% |
+
+Khi kiểm tra cùng số ảnh, quy tắc này giúp người đánh giá tiếp cận **gấp khoảng 2,12 lần số ảnh có nhiều lỗi** so với mức trung bình khi chọn ngẫu nhiên. Tuy vậy, hơn một nửa số ảnh có nhiều lỗi vẫn nằm ngoài danh sách. Vì thế, nhóm sẽ kiểm tra thêm một mẫu ảnh không bị gắn cờ và đo riêng số lỗi thực sự được sửa.
+
+**Điều kiện nghiệm thu trên AWS.** Đối chiếu phiên bản ảnh với bản ghi tác vụ và nhật ký xử lý. Xác nhận chủ sở hữu có thể tải và kiểm tra đủ 13 tệp, xem lớp phủ ngay trong thẻ hiện tại, còn tài khoản khác không thể tải kết quả. Kiểm thử riêng việc lưu bản hiệu chỉnh. Ghi lại lỗi, thời gian chạy, chi phí và tài nguyên còn lại.
+
+**Bàn giao.** Nhóm cung cấp ảnh mẫu, dự đoán có mã phiên bản, bản chỉnh sửa riêng và hướng dẫn chạy lại bản trình diễn tại máy cá nhân. Nếu được phép chạy trên AWS, nhóm đính kèm lịch sử tác vụ, nhật ký CloudWatch, thời gian chạy và biên bản dọn dẹp tài nguyên. Nếu chưa thể chạy thử, nhóm ghi rõ những mục còn thiếu.
 
 #### Giá trị dài hạn
 
-Dự án tạo nền tảng nghiên cứu độ tin cậy của mô hình, so sánh chiến lược review và mở rộng sang dữ liệu rover khác. Đồng thời, nhóm có tài liệu workshop và quy trình cloud có thể tái sử dụng. Hệ thống là demo nghiên cứu, không phải công cụ điều hướng rover hoặc hệ thống được chứng nhận an toàn.
+Việc giữ riêng dự đoán, bản hiệu chỉnh và nhãn tham chiếu cho phép nhóm đo mức cải thiện khi dành cùng thời lượng kiểm tra. Nhóm có thể thử ngưỡng khác hoặc thay mô hình mà vẫn giữ được lịch sử đánh giá. Nguyên mẫu phục vụ nghiên cứu ảnh xe tự hành, không dùng để điều khiển xe tự động.
 
-**Nguồn dữ liệu:** [NASA AI4MARS](https://data.nasa.gov/dataset/ai4mars-a-dataset-for-terrain-aware-autonomous-driving-on-mars). Đề xuất ban đầu ghi nhận khoảng 35.000 ảnh và 326.000 nhãn đóng góp từ cộng đồng; cần xác minh phiên bản và giấy phép trước khi sử dụng.
+**Nguồn:** [Dự án và kết quả đánh giá](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/138f6c4eb5f924b21b18bf706b643e0023e37bc3/README.md#research-results) · [Thông tin mô hình](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/138f6c4eb5f924b21b18bf706b643e0023e37bc3/services/research_v1/inference/bundle/MODEL_CARD.md) · [NASA AI4MARS](https://data.nasa.gov/dataset/ai4mars-a-dataset-for-terrain-aware-autonomous-driving-on-mars).

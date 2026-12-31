@@ -1,36 +1,34 @@
 ---
-title: "Nhật ký công việc tuần 7"
-date: 2026-11-30
+title: "Nhật ký công việc Tuần 7"
+date: 2026-11-23
 weight: 7
 chapter: false
-pre: " <b> 1.7. </b> "
+pre: "<b>1.7.</b> "
 ---
 
-**Thời gian:** 30/11/2026 – 04/12/2026
+**Thời gian:** 23/11/2026 – 27/11/2026
 
-### Mục tiêu tuần 7:
+### Mục tiêu Tuần 7:
 
-- Hiểu quy trình E0 từ đầu đến cuối đã được triển khai.
-- Theo dõi vai trò của các dịch vụ xác thực, API, lưu trữ, hàng đợi và suy luận.
+- Kết nối và kiểm thử bản demo trên trình duyệt với các endpoint và dữ liệu đầu ra của E0.
+- Cải thiện trạng thái chờ, xử lý lỗi ở frontend và bước kiểm tra trước khi triển khai web.
 
-### Công việc cần thực hiện trong tuần:
+### Công việc thực hiện trong tuần:
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | :---: | :--- | :---: | :---: | :--- |
-| 2 | **Rà soát tích hợp E0:** <br>&emsp; - Xem xét commit tích hợp E0 ngày 30/11 bao gồm mô hình, hạ tầng AWS và bản demo web | 30/11/2026 | 30/11/2026 | [Tích hợp AWS E0 và demo web](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 3 | **Xác thực và API:** <br>&emsp; - Tìm hiểu Cognito, API Gateway và Lambda <br>&emsp; - liên hệ với các yêu cầu tác vụ đã xác thực | 01/12/2026 | 01/12/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) <br> [Tích hợp AWS E0 và demo web](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 4 | **Tải lên S3 và xác minh:** <br>&emsp; - Xem xét quy trình tải ảnh lên S3 bằng URL ký trước, xác minh checksum và theo dõi trạng thái tác vụ | 02/12/2026 | 02/12/2026 | [Tích hợp AWS E0 và demo web](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 5 | **Hàng đợi, worker và kết quả:** <br>&emsp; - Theo dõi quá trình xử lý qua dispatcher, SQS, ECS Fargate và bảy tệp kết quả E0 | 03/12/2026 | 03/12/2026 | [Tích hợp AWS E0 và demo web](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 6 | **Hiển thị trình duyệt và độ trễ:** <br>&emsp; - Xem xét cách hiển thị kết quả trên trình duyệt <br>&emsp; - phân biệt độ trễ toàn quy trình với thời gian chạy mô hình khi đã khởi động | 04/12/2026 | 04/12/2026 | [Tích hợp AWS E0 và demo web](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) <br> [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+| 2 | **Build frontend & biến môi trường:** <br>&emsp; - Cập nhật biến môi trường cho web demo và kiểm tra bản commit E0 mới nhất build không lỗi | 23/11/2026 | 23/11/2026 | [Commit tích hợp E0](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
+| 3 | **Token xác thực & gọi API:** <br>&emsp; - Kiểm thử luồng đăng nhập và gắn header xác thực khi gửi yêu cầu tạo job từ giao diện | 24/11/2026 | 24/11/2026 | [Hướng dẫn IAM AWS](https://youtu.be/9Pk2J_5qnlk) <br> [Tài liệu API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
+| 4 | **Trải nghiệm tải ảnh & báo lỗi UI:** <br>&emsp; - Xử lý tải ảnh trực tiếp qua S3 presigned URL trên trình duyệt kèm thanh tiến trình và thông báo khi link hết hạn hoặc lỗi | 25/11/2026 | 25/11/2026 | [S3 Presigned URL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html) |
+| 5 | **Hiển thị kết quả & bố cục artifact:** <br>&emsp; - Trình bày 7 artifact đầu ra của E0 gọn gàng trên web demo và kiểm thử polling trạng thái cho tới khi hoàn tất | 26/11/2026 | 26/11/2026 | [Commit tích hợp E0](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
+| 6 | **Độ mượt UI & đẩy code Git:** <br>&emsp; - Đo thời gian chờ thực tế từ lúc tải ảnh đến khi hiển thị kết quả và đẩy bản cập nhật frontend lên GitHub | 27/11/2026 | 27/11/2026 | [Repo MARSTRIAGE AI](https://github.com/LUONGDUCTHINH/marstriage-ai) |
 
-### Kết quả đạt được tuần 7:
+### Thành tựu Tuần 7:
 
-- Nhóm đã tích hợp mô hình E0, hạ tầng AWS và bản demo trên trình duyệt trong commit ngày 30/11.
-- Hiểu quy trình bất đồng bộ từ gửi yêu cầu đã xác thực đến truy xuất kết quả đã được kiểm chứng.
-- Nhận thức rằng bảy tệp E0 và số liệu đo từng thành phần không đủ chứng minh thông lượng thực tế hoặc mức độ sẵn sàng triển khai E1.
+Tôi đã kết nối web demo E0 với luồng tải ảnh và hiển thị kết quả, bổ sung trạng thái chờ cùng xử lý lỗi rõ ràng trên trình duyệt, và đẩy bản cập nhật frontend đã kiểm tra lên GitHub.
 
 ### Video học tập
 
-**AWS Explained: The Most Important AWS Services To Know (Be A Better Dev)** — Tích hợp API và dịch vụ điện toán.
+**Learn AWS IAM in less than 10 minutes (AWS Developers)** — Roles, token và nguyên tắc đặc quyền tối thiểu khi kết nối ứng dụng frontend với dịch vụ AWS.
 
-{{< youtube OGYEXGy8ca4 >}}
+{{< youtube 9Pk2J_5qnlk >}}

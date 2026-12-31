@@ -1,38 +1,40 @@
 ---
 title: "Week 10 Worklog"
-date: 2026-12-21
+date: 2026-12-28
 weight: 10
 chapter: false
-pre: " <b> 1.10. </b> "
+pre: "<b>1.10.</b> "
 ---
 
-**Period:** 21/12/2026 – 25/12/2026
+**Period:** 28/12/2026 – 31/12/2026
 
-**Status:** Current week — planned activities and expected outcomes, not confirmed completed.
+**Status:** Closing week — planned wrap-up activities and expected outcomes, not confirmed completed.
 
 ### Week 10 Objectives:
 
-- Consolidate AWS and Terraform learning into a practical workshop.
-- Review project limitations, cost assumptions and next steps.
+- Wrap up the DevOps & frontend worklog documentation for the FCJ workshop and GitHub Pages site.
+- Capture cost-awareness notes, release limits, and safe cleanup steps for the team.
 
 ### Tasks to be carried out this week:
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | :---: | :--- | :---: | :---: | :--- |
-| 2 | **E0 and E1 milestone review:** <br>&emsp; - Review the current project status and consolidate the documented E0 and E1 milestones | 21/12/2026 | Planned: 21/12/2026 | [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) <br> [E1 isolated AWS resources and backend](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/876c02ae9c8be1fd4168db3d7af66fe5e917dca4) <br> [E1 Lambda packaging and security CI](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/375e0fa7fc2147201a22c3ac693ea35934b98a05) |
-| 3 | **AWS pricing and task lifetime:** <br>&emsp; - Review pricing, AWS budget awareness and the distinction between inference time and billable task lifetime | 22/12/2026 | Planned: 22/12/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 4 | **FCJ workshop documentation:** <br>&emsp; - Review and refine the FCJ workshop around the E0 AWS workflow and the gated E1 review extension | 23/12/2026 | Planned: 23/12/2026 | [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 5 | **Workshop prerequisites and cleanup:** <br>&emsp; - Review workshop prerequisites, practical steps, expected outputs and safe cleanup instructions | 24/12/2026 | Planned: 24/12/2026 | [Video 4](https://youtu.be/7xngnjfIlK4) <br> [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 6 | **Worklog and evidence review:** <br>&emsp; - Finalize worklog navigation and review the project evidence, release limitations and remaining tasks | 25/12/2026 | Planned: 25/12/2026 | [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+| 2 | **Frontend & CI wrap-up audit:** <br>&emsp; - Check build scripts, environment docs, and E0/E1 UI notes across the repository | 28/12/2026 | Planned: 28/12/2026 | [MARSTRIAGE AI Repo](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+| 3 | **Budget guardrails & billing check:** <br>&emsp; - Review AWS budget alerts, billing dashboards, and runtime cost assumptions for demos | 29/12/2026 | Planned: 29/12/2026 | [AWS Billing & Cost Management](http://www.youtube.com/watch?v=-nT0iVJYNas) |
+| 4 | **FCJ workshop documentation:** <br>&emsp; - Review and refine the FCJ workshop around the E0 AWS workflow and the gated E1 review extension | 30/12/2026 | Planned: 30/12/2026 | [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+| 5 | **Workshop prerequisites and cleanup:** <br>&emsp; - Review workshop prerequisites, practical steps, expected outputs and safe cleanup instructions | 31/12/2026 | Planned: 31/12/2026 | [Terraform Destroy Tutorial](http://www.youtube.com/watch?v=lxjgxh5XzY0) <br> [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+| 6 | **Worklog and evidence review:** <br>&emsp; - Finalize worklog navigation and review the project evidence, release limitations and remaining tasks | 31/12/2026 | Planned: 31/12/2026 | [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
 
 ### Week 10 Achievements (expected):
 
-- Expected: a coherent project/workshop narrative linking AWS learning to the application.
-- Expected: clear documentation of the E0 workflow, E1 release gates and remaining validation work.
-- Expected: a final evidence review and a list of next steps for the team.
+I expect to wrap up the bilingual FCJ workshop docs, verify cost and cleanup notes, and publish the final worklog set to GitHub Pages.
 
-### Learning video
+### Learning videos
 
-**AWS Certified Cloud Practitioner Certification Course 2026 (freeCodeCamp.org)** — Billing, pricing and Well-Architected review.
+**AWS Billing & Cost Management (Domain 4): Budgets, Cost Explorer & Pricing Tools Explained** — Tracking spend and setting alerts for lab environments.
 
-{{< youtube 7HKot-brXFE >}}
+{{< youtube -nT0iVJYNas >}}
+
+**Terraform Destroy Tutorial | Terminate EC2 Instances and Target Resources** — Safe teardown practices after workshop runs.
+
+{{< youtube lxjgxh5XzY0 >}}
