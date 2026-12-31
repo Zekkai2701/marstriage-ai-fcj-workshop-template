@@ -57,5 +57,5 @@ pre: " <b> 4.2. </b> "
 ### Event Photos
 
 <!-- Thay đường dẫn ảnh thực tế trong static/images/ của bạn -->
-![Event Photo 1](/images/ev2.jpg)
+![Event Photo 1](https://raw.githubusercontent.com/Zekkai2701/marstriage-ai-fcj-workshop-template/main/static/images/ev2.jpg)
 
