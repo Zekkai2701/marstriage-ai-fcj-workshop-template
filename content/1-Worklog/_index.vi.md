@@ -12,18 +12,19 @@ Việc phân bổ công việc theo ngày được xây dựng lại dựa trên
 
 ### Nhật ký theo tuần
 
-| Tuần | Thời gian | Nội dung trọng tâm |
-| --- | --- | --- |
-| 1 | 23/10/2026 | [Giới thiệu AWS và điện toán đám mây](1.1-week1/) |
-| 2 | 26/10/2026 – 30/10/2026 | [Kiến thức nền tảng và bảo mật AWS](1.2-week2/) |
-| 3 | 02/11/2026 – 06/11/2026 | [Các dịch vụ AWS cốt lõi và Terraform cơ bản](1.3-week3/) |
-| 4 | 09/11/2026 – 13/11/2026 | [Khởi tạo dự án và bộ dữ liệu AI4MARS](1.4-week4/) |
-| 5 | 16/11/2026 – 20/11/2026 | [Kiến trúc đám mây và yêu cầu của mô hình](1.5-week5/) |
-| 6 | 23/11/2026 – 27/11/2026 | [Container và suy luận bất đồng bộ](1.6-week6/) |
-| 7 | 30/11/2026 – 04/12/2026 | [Tích hợp quy trình AWS E0 và giao diện web](1.7-week7/) |
-| 8 | 07/12/2026 – 11/12/2026 | [Bản nghiên cứu E1 và tăng cường bảo mật container](1.8-week8/) |
-| 9 | 14/12/2026 – 18/12/2026 | [Kiểm chứng hạ tầng E1 và CI bảo mật](1.9-week9/) |
-| 10 | 21/12/2026 – 25/12/2026 | [Rà soát chi phí và tài liệu workshop](1.10-week10/) |
+| Tuần | Thời gian | Trọng tâm |
+| :---: | :---: | :--- |
+| 1 | 16/10/2026 | [Giới thiệu AWS và Điện toán đám mây](1.1-week1/) |
+| 2 | 26/10/2026 – 30/10/2026 | [Hạ tầng toàn cầu AWS, IAM cơ bản và ranh giới VPC](1.2-week2/) |
+| 3 | 26/10/2026 – 30/10/2026 | [Dịch vụ AWS cốt lõi và quy trình Terraform](1.3-week3/) |
+| 4 | 02/11/2026 – 06/11/2026 | [Quản lý trạng thái Terraform và thiết lập repo AI4MARS](1.4-week4/) |
+| 5 | 09/11/2026 – 13/11/2026 | [Tiền tố lưu trữ S3, kiểm tra tác vụ (Job Polling) và đầu ra IaC](1.5-week5/) |
+| 6 | 16/11/2026 – 20/11/2026 | [ECR, ECS Fargate, luồng bất đồng bộ SQS và vai trò IAM](1.6-week6/) |
+| 7 | 23/11/2026 – 27/11/2026 | [Tích hợp bản demo web E0, tải lên có chữ ký (Presigned Uploads) và trạng thái UI](1.7-week7/) |
+| 8 | 30/11/2026 – 04/12/2026 | [Ánh xạ màn hình Frontend E1 và kiểm tra đồng bộ bản dựng](1.8-week8/) |
+| 9 | 21/12/2026 – 27/12/2026 | [Ranh giới cấu hình E1, thiết lập đa môi trường và kiểm tra CI/CD](1.9-week9/) |
+| 10 | 28/12/2026 – 31/12/2026 | [Rà soát chi phí và tài liệu workshop](1.10-week10/) |
+
 
 ### Tài liệu học tập
 
