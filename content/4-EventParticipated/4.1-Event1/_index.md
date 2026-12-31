@@ -90,4 +90,4 @@ Attending the **“AI in Enterprise”** workshop sparked a strong interest in e
 ### Event Photos
 
 <!-- Thay đường dẫn ảnh thực tế trong static/images/ của bạn -->
-![Event Photo 1](images/ev1.jpg)
+![Event Photo 1](/images/ev1.jpg)

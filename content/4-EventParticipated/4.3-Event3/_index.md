@@ -87,5 +87,5 @@ Attending the **CloudOps (12/12)** workshop offered valuable enterprise perspect
 ### Event Photos
 
 <!-- Thay đường dẫn ảnh thực tế trong static/images/ của bạn -->
-![Event Photo 1](images/ev3.jpg)
+![Event Photo 1](/images/ev3.jpg)
 

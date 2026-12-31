@@ -89,4 +89,4 @@ Tham gia workshop **“AI in Enterprise”** đã khơi dậy niềm hứng thú
 ### Hình ảnh sự kiện
 
 <!-- Thay đường dẫn ảnh thực tế trong static/images/ của bạn -->
-![Event Photo 1](images/ev1.jpg)
+![Event Photo 1](/images/ev1.jpg)
