@@ -87,4 +87,4 @@ Tham gia buổi **CloudOps (12/12)** mang lại nhiều góc nhìn thực tế t
 ### Event Photos
 
 <!-- Thay đường dẫn ảnh thực tế trong static/images/ của bạn -->
-![Event Photo 1](/images/ev3.jpg)
+![Event Photo 1](images/ev3.jpg)
